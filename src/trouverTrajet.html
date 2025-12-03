@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./output.css" />
+  <title>ESPRIT Covoiturage</title>
+</head>
+
+<body class="min-h-screen bg-[#f5f6fa] font-sans flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="bg-[#0D3970] text-white">
+    <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+      <img src="images/logo.png" alt="ESPRIT Covoiturage" class="h-10" />
+
+      <nav class="hidden md:flex space-x-8 font-medium">
+        <a class="hover:text-yellow-400">Accueil</a>
+        <a class="text-yellow-400">Covoiturages disponibles</a>
+        <a class="hover:text-yellow-400">Rechercher covoiturages</a>
+        <a class="hover:text-yellow-400">Mes trajets</a>
+        <a class="hover:text-yellow-400">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="flex-grow max-w-7xl mx-auto px-6 mt-10 mb-16">
+
+    <!-- SEARCH BAR + BUTTON -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="relative w-full max-w-md">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" />
+          </svg>
+        </span>
+
+        <input type="text" placeholder="Trouver un trajet" class="w-3/5 h-10 pl-10 pr-4 rounded-full border-2 border-[#002b7f]
+          text-center placeholder:text-sm" />
+      </div>
+
+      <!-- Add Button -->
+      <button class="w-8 h-8 flex items-center justify-center 
+        rounded-full border-[1.5px] border-[#0D3970] text-[#0D3970]">
+        <span class="text-lg leading-none font-extrabold">+</span>
+      </button>
+
+    </div>
+
+    <!-- GRID PRINCIPALE (CARTE + LISTE TRAJETS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- COLONNE GAUCHE : CARTE -->
+      <section class="bg-white rounded-xl shadow-sm p-4 h-fit">
+        <h2 class="font-semibold text-sm mb-1">Carte interactive</h2>
+        <p class="text-xs text-gray-500 mb-3">Filtrez par destination</p>
+
+        <div class="w-full h-100 rounded-lg overflow-hidden">
+          <iframe class="w-full h-full border-0" loading="lazy" allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3237.6519!2d10.17!3d36.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd34%3A0x0!2sTunis!5e0!3m2!1sfr!2sfr!4v0000000000">
+          </iframe>
+        </div>
+
+      </section>
+
+      <!-- COLONNE DROITE : LISTE TRAJETS -->
+      <section class="col-span-2">
+
+        <!-- TITRE -->
+        <p class="text-black text-xl font-bold mb-4 text-center">4 trajets disponibles</p>
+
+        <!-- GRID DES CARTES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- CARD 1 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Tunis → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Yassmine – 18 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">3 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">3 DT</span>
+            <button class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md">
+              Voir plus
+            </button>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Tunis → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Yassmine – 18 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">3 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">3 DT</span>
+            <button class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md">
+              Voir plus
+            </button>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">La Marsa → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Sarra – 22 trajets réalisés ★★★★★</p>
+            <p class="text-sm mt-3">1 place disponible</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">4 DT</span>
+            <button class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md">
+              Voir plus
+            </button>
+          </article>
+
+          <!-- CARD 4 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Ariana → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Mohamed – 9 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">2 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">2.5 DT</span>
+            <button class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md">
+              Voir plus
+            </button>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0e3870] text-white text-xs py-8 mt-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm text-[#ffd200]">ESPRIT COVOITURAGE</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline">À propos</a></li>
+          <li><a href="#" class="hover:underline">Comment ça marche</a></li>
+          <li><a href="#" class="hover:underline">Charte de confiance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm text-[#ffd200]">SUPPORT</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline">Aide & FAQ</a></li>
+          <li><a href="#" class="hover:underline">Contactez-nous</a></li>
+          <li><a href="#" class="hover:underline">Conditions Générales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm text-[#ffd200]">COMMUNAUTÉ</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline">Actualités ESPRIT</a></li>
+          <li><a href="#" class="hover:underline">Événements covoiturage</a></li>
+          <li><a href="#" class="hover:underline">Devenir conducteur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm text-[#ffd200]">SUIVEZ-NOUS</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline">Facebook</a></li>
+          <li><a href="#" class="hover:underline">Instagram</a></li>
+          <li><a href="#" class="hover:underline">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-t border-white/20 my-4">
+
+    <p class="text-center text-[11px] mt-2 opacity-80">
+      © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+    </p>
+  </footer>
+
+</body>
+
+</html>
