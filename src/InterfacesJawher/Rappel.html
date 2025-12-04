@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suivi en temps réel - ESPRIT Covoiturage</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .title-baskerville { font-family: 'Libre Baskerville', serif; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- NAVBAR IDENTIQUE À TA MAQUETTE -->
+  <nav class="bg-[#233675] text-white py-4 shadow-xl">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#" class="flex items-center gap-4">
+          <img src="Images/logo.png" alt="ESPRIT Covoiturage" class="h-16 w-auto">
+          
+        </a>
+      </div>
+      <div class="hidden lg:flex items-center gap-10 text-lg font-medium">
+        <a href="#" class="hover:text-yellow-400 transition">Accueil</a>
+        <a href="#" class="hover:text-yellow-400 transition">Covoiturages disponibles</a>
+        <a href="#" class="hover:text-yellow-400 transition">Rechercher covoiturages</a>
+        <a href="#" class="hover:text-yellow-400 transition text-yellow-400">Mes trajets</a>
+        <a href="#" class="hover:text-yellow-400 transition">Profil</a>
+      </div>
+    </div>
+  </nav>
+
+ <main class="max-w-7xl mx-auto px-6 py-12">
+
+    <br>
+    <br>
+  <!-- Barre de confirmation verte -->
+  <div class="bg-[#2A7B6B] text-white rounded-lg shadow-md w-full mb-8">
+  <div class="flex items-center justify-start gap-6 px-8 py-4 pl-24">
+    <!-- Icône coche -->
+    <svg xmlns="http://www.w3.org/2000/svg" height="42px" viewBox="0 -960 960 960" width="42px" fill="#FFFFFF">
+      <path d="m421-298 283-283-46-45-237 237-120-120-45 45 165 166Zm59 218q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z"/>
+    </svg>
+
+    <!-- Texte -->
+    <p class="font-['Libre_Baskerville'] text-2xl tracking-wide">
+      Validité : Trajet, Passagers & paiement confirmé
+    </p>
+  </div>
+</div>
+  <br>
+  <h1 class="title-baskerville text-4xl md:text-5xl font-bold text-[#233675] mb-10">
+      Rappel de covoiturage
+    </h1>
+<br>
+     <div class="bg-white rounded-2xl shadow-sm border border-[#233675] p-10">
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 relative">
+
+    <!-- Ligne verticale -->
+    <div class="hidden md:block absolute left-1/2 top-0 h-full w-[1px] bg-gray-300"></div>
+
+    <!-- ===================== COLONNE GAUCHE ===================== -->
+    <div class="text-center md:text-left">
+
+      <h2 class="text-2xl md:text-3xl font-bold text-black mb-10">
+        Ariana → Esprit
+      </h2>
+
+      <div class="mb-6">
+        <p class="text-black text-xl  inline-block">Heure départ :</p>
+        <span class="text-black text-m ml-3">Covoiturage dans 15mn</span>
+      </div>
+<br> 
+<br> 
+<br> 
+      <!-- Heure exactement comme la capture (énorme + serif) -->
+      <div class="title-baskerville text-[120px] md:text-[120px]  text-center   leading-none">
+        09:30
+      </div>
+    </div>
+
+    <!-- ===================== COLONNE DROITE ===================== -->
+    <div class="text-center">
+
+      <h3 class="text-2xl  text-black mb-2">
+        Votre billet électronique
+      </h3>
+
+      <p class="text-m text-[#2A7B6B] mb-6">
+        Validité : Trajet, Passagers & paiement confirmé
+      </p>
+
+      <!-- QR Code exactement centré -->
+      <div class="inline-block p-4">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ESPRIT-COVOIT-987654"
+             alt="QR Code billet"
+             class="w-48 h-48 md:w-56 md:h-56">
+      </div>
+
+      <p class="text-sm text-black mt-6">
+        Présentez ce QR Code au conducteur pour valider départ
+      </p>
+    </div>
+
+  </div>
+
+    </div>
+    <br>
+    <br>
+    <br>
+    <h1 class="title-baskerville text-4xl md:text-5xl font-bold text-[#233675] mb-10">
+    Détails du trajets et contact    </h1>
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-[#233675]">
+  <!-- En-tête conducteur + boutons -->
+    <div class="px-8 pt-8 pb-6 border-b border-gray-200">
+      <div class="flex items-start justify-between">
+        <div class="flex items-start gap-5">
+          <!-- Icône conducteur -->
+          <svg xmlns="http://www.w3.org/2000/svg" height="64px" viewBox="0 -960 960 960" width="64px" fill="#2A7B6B"><path d="M353.77-383q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5Zm253 0q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5ZM480-140q142.38 0 241.19-98.95T820-480.47q0-25.53-4-50.53t-10-46q-20 5-43.26 7-23.26 2-48.74 2-97.11 0-183.56-40Q444-648 383-722q-34 81-97.5 141.5T140-487v7q0 142.37 98.81 241.19Q337.63-140 480-140Zm0 60q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+
+
+         <div class="flex-1">
+          <p class="text-2xl font-bold text-gray-900">Conducteur :</p>
+          <div class="flex items-center gap-2 mt-1">
+            <p class="text-lg text-black">Walid Slim</p>
+            <div class="flex items-center">
+              <span class="text-lg  text-black mr-1">4.8/5</span>
+              <div class="flex">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Boutons Appeler / Message -->
+        <div class="flex flex-col sm:flex-row gap-6 mt-8 justify-start">
+    <button class="bg-amber-400 hover:bg-amber-500 text-white font-bold text-xl px-10 py-2 rounded-full shadow-xl transition-transform hover:scale-105">
+      Appeler
+    </button>
+    <button class="bg-white hover:bg-gray-50 text-[#233675] font-bold text-xl px-10 py-2 rounded-full shadow-xl border-2 border-[#233675] transition-transform hover:scale-105">
+      Message
+    </button>
+  </div>
+      </div>
+
+      <!-- Voiture -->
+      <div class="flex items-center gap-5 mt-6">
+        <div class="w-14 h-14 bg-[#2A7B6B] rounded-full flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#FFFFFF"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-gray-900">Voiture :</p>
+          <p class="text-lg text-black mt-1">Renault Clio – Noir TU 18 80 PQR</p>
+        </div>
+        </div>
+    </div>
+
+    <!-- Séparateur fin -->
+    <div class="border-t border-black"></div>
+
+    <!-- Point de rencontre -->
+    <div class="px-8 py-6">
+      <div class="flex items-start gap-5">
+        <div class="w-14 h-14 bg-[#2A7B6B] rounded-full flex items-center justify-center shadow-lg">
+  
+  <!-- Icône localisation -->
+<svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#FFFFFF"><path d="M480-80q-106 0-173-31t-67-79q0-26 23-49.5t63-38.5l45 42q-20 5-39 18.5T299-190q17 20 70.5 35T480-140q57 0 111-15t71-35q-14-15-35-28t-41-18l46-42q42 15 65 38.5t23 49.5q0 48-67 79T480-80Zm0-120Q340-304 270-402t-70-192q0-71 25.5-124.5t66-89.5q40.5-36 90-54t98.5-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Z"/></svg>
+</div>
+        <div>
+          <p class="text-2xl font-bold text-gray-900">Intersection Ariana / Mosquée</p>
+          <p class="text-lg text-black mt-2">Durée estimée : 45min</p>
+        </div>
+      </div>
+    </div>
+
+  
+</div>
+
+</main>
+
+  <!-- FOOTER IDENTIQUE À TA MAQUETTE -->
+  <footer class="bg-[#233675] text-white py-16 mt-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">ESPRIT Covoiturage</h3>
+          <ul class="space-y-3 text-gray-300 text-sm">
+            <li><a href="#" class="hover:text-white">À propos</a></li>
+            <li><a href="#" class="hover:text-white">Comment ça marche</a></li>
+            <li><a href="#" class="hover:text-white">Charte de confiance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Support</h3>
+          <ul class="space-y-3 text-gray-300 text-sm">
+            <li><a href="#" class="hover:text-white">Aide & FAQ</a></li>
+            <li><a href="#" class="hover:text-white">Contactez-nous</a></li>
+            <li><a href="#" class="hover:text-white">Conditions Générales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Communauté</h3>
+          <ul class="space-y-3 text-gray-300 text-sm">
+            <li><a href="#" class="hover:text-white">Actualités ESPRIT</a></li>
+            <li><a href="#" class="hover:text-white">Événements covoiturage</a></li>
+            <li><a href="#" class="hover:text-white">Devenir conducteur</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Suivez-nous</h3>
+          <div class="space-y-3 text-gray-300 text-sm">
+            <a href="#" class="block hover:text-white">Facebook</a>
+            <a href="#" class="block hover:text-white">Instagram</a>
+            <a href="#" class="block hover:text-white">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-gray-700 mb-6">
+      <p class="text-center text-gray-400 text-sm">
+        © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

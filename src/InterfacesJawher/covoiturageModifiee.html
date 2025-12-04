@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Covoiturage Modifiée</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>.title-baskerville { font-family: 'Libre Baskerville', serif; }</style>
+</head>
+<body class="bg-gray-100 font-sans"> 
+
+<!-- NAVBAR (inchangé) -->
+<header class="bg-[#0D3970] text-white">
+  <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+    <img src="images/logo.png" alt="ESPRIT Covoiturage" class="h-10">
+    <nav class="hidden md:flex space-x-8 font-medium">
+      <a href="#" class="text-yellow-400">Accueil</a>
+      <a href="#" class="hover:text-yellow-400">Covoiturages disponibles</a>
+      <a href="#" class="hover:text-yellow-400">Rechercher covoiturages</a>
+      <a href="#" class="hover:text-yellow-400">Mes trajets</a>
+      <a href="#" class="hover:text-yellow-400">Profil</a>
+    </nav>
+  </div>
+</header>
+
+<!-- CONTENU PRINCIPAL -->
+<main class="max-w-6xl mx-auto mt-8 px-4">
+  <br>
+  <h1 class="text-4xl font-bold text-[#233675] mb-7 title-baskerville">Covoiturage modifiée</h1>
+
+  <div class="grid lg:grid-cols-2 gap-8">
+
+    <!-- ==================== COLONNE GAUCHE MODIFIÉE (2 cartes séparées) ==================== -->
+    <div class="space-y-6">
+
+      <!-- 1ère carte : Détails + Message du conducteur -->
+      <!-- 1ère carte : Détails + Message du conducteur -->
+<div class="bg-white rounded-lg shadow-md overflow-hidden">
+  <!-- Alerte orange -->
+  <div class="bg-[#FF8D28] text-white font-bold text-lg px-6 py-3 text-center">
+    Alerte : Retard du conducteur !
+  </div>
+
+  <!-- Détails du trajet -->
+  <div class="p-6 space-y-5 text-gray-800">
+    <div class="text-lg">
+      <span class="font-bold">Trajet concerné :</span> Sokro → Esprit
+    </div>
+    <div class="text-lg">
+      <span class="font-bold">Status :</span> Nouveau départ estimé : 10:00h
+      
+    </div>
+    <div class="text-lg">
+      <span class="font-bold">Raison déclarée :</span> Panne de voiture
+    </div>
+    <div class="text-lg">
+      <span class="font-bold">Conducteur :</span> Salem Regz
+    </div>
+  </div>
+
+  
+</div>
+
+      <!-- 2ème carte : Actions immédiates (séparée) -->
+      <div class="bg-white shadow-md p-6">
+
+  <!-- Titre avec icône -->
+      <div class="flex items-center space-x-3 mb-6">
+        
+          
+          <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#0A3D62"><path d="m336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+        
+        <h3 class="text-xl font-bold text-gray-800">Actions Immédiates</h3>
+      </div>
+
+      <!-- Boutons identiques à la capture -->
+      <div class="flex flex-wrap gap-4">
+        <button class="bg-[#0A3D62] text-white font-semibold px-5 py-3 rounded-full shadow-sm hover:opacity-90 transition">
+          Je confirme mon attente (OK)
+        </button>
+
+        <button class="bg-[#D53E3B] text-white font-semibold px-5 py-3 rounded-full shadow-sm hover:opacity-90 transition">
+          Annuler ce Trajet
+        </button>
+      </div>
+
+      <!-- Texte gris en bas -->
+      <p class="text-gray-500 text-sm mt-4">
+        Vous avez 15 minutes pour confirmer …
+      </p>
+    </div>
+    </div>
+    <!-- ===================================================================== -->
+
+    <!-- Colonne droite : Chat (inchangée) -->
+    <div class="bg-white shadow-md flex flex-col h-full">
+      <div class="bg-white px-6 pt-4">
+  <div class="flex items-center space-x-3 mb-3">
+
+    <!-- Icône bulle -->
+    
+<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#0A3D62"><path d="M80-80v-720q0-33 23.5-56.5T160-880h640q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H240L80-80Zm160-320h320v-80H240v80Zm0-120h480v-80H240v80Zm0-120h480v-80H240v80Z"/></svg>
+
+    <!-- Texte -->
+    <h2 class="text-lg font-bold text-[#0D3970]">
+      Contacter le conducteur : Salem
+    </h2>
+
+  </div>
+
+</div>
+  <hr class="border-gray-300">
+
+      <div class="flex-1 p-6 space-y-4 overflow-y-auto">
+        <div class="flex justify-end">
+          <div class="bg-gray-200 text-gray-800 rounded-lg px-4 py-3 max-w-xs">
+            Bonjour, désolé pour le retard, j’ai un petit problème technique mais je serai là dans 45 min max.
+          </div>
+        </div>
+        <div class="flex justify-start">
+          <div class="bg-gray-300 text-gray-800 rounded-lg px-4 py-3 max-w-xs">
+            Ok, je vous attends
+          </div>
+        </div>
+      </div>
+
+    <div class="border-t border-gray-200 p-4">
+
+  <!-- Champ de message EXACT comme la capture -->
+  <div class="relative mb-4">
+    <!-- Icône micro -->
+    <svg xmlns="http://www.w3.org/2000/svg" 
+         class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" 
+         fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2zM11 18.93A8.001 8.001 0 0 1 4 11H2a10 10 0 0 0 18 6.93V22h-2v-3.07z"/>
+    </svg>
+
+    <input 
+      type="text" 
+      placeholder=" Entrer votre message"
+      class="w-full border border-gray-300 rounded-xl py-3 pl-10 pr-3 text-gray-600 placeholder-gray-400 focus:outline-none"
+    />
+  </div>
+
+  <!-- Boutons EXACTS comme la capture -->
+  <div class="flex space-x-3">
+    <button class="bg-[#6D8BA8] text-white font-semibold px-5 py-2 rounded-md shadow hover:opacity-90 transition">
+      Ok, je vous attends
+    </button>
+
+    <button class="bg-[#6D8BA8] text-white font-semibold px-5 py-2 rounded-md shadow hover:opacity-90 transition">
+      Je prends un autre chemin
+    </button>
+  </div>
+
+</div>
+
+    </div>
+
+  </div>
+
+  <!-- ===================== DÉTAILS DU TRAJET INITIAL ===================== -->
+<div class="bg-white border border-gray-200 rounded-lg p-6 mt-8">
+
+  <!-- Titre avec icône -->
+  <div class="flex items-center space-x-3 mb-6">
+    
+<svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#0A3D62"><path d="M480-280q17 0 28.5-11.5T520-320q0-17-11.5-28.5T480-360q-17 0-28.5 11.5T440-320q0 17 11.5 28.5T480-280Zm-40-160h80v-240h-80v240Zm40 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
+    <h2 class="text-xl font-bold text-[#0D3A5F]">Détails du trajet initial</h2>
+  </div>
+
+  <!-- Contenu aligné comme la capture -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 text-gray-800">
+
+    <!-- Colonne gauche -->
+    <div>
+      <p class="font-semibold">
+        Heure de départ initiale :
+        <span class="font-normal ml-2">09:00h</span>
+      </p>
+
+      <p class="font-semibold mt-3">
+        Point de Rendez-vous :
+        <span class="font-normal ml-2">Sokra</span>
+      </p>
+    </div>
+
+    <!-- Colonne droite -->
+    <div>
+      <p class="font-semibold">
+        Date :
+        <span class="font-normal ml-2">18/11/2025</span>
+      </p>
+
+      <p class="font-semibold mt-3">
+        Coût initial :
+        <span class="font-normal ml-2">4.00 TND</span>
+      </p>
+    </div>
+
+  </div>
+</div>
+<!-- ===================================================================== -->
+
+</main>
+
+<!-- FOOTER (inchangé) -->
+<footer class="bg-[#0D3970] text-white mt-10 py-10">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4 text-sm">
+    <div><h3 class="font-bold mb-2">ESPRIT Covoiturage</h3><p>À propos</p><p>Contact</p></div>
+    <div><h3 class="font-bold mb-2">Support</h3><p>FAQ</p><p>Assistance</p></div>
+    <div><h3 class="font-bold mb-2">Communauté</h3><p>Règles</p><p>Groupes</p></div>
+    <div><h3 class="font-bold mb-2">Suivez-nous</h3><p>Facebook</p><p>Instagram</p></div>
+  </div>
+  <p class="text-center mt-6 text-xs">© 2025 ESPRIT Covoiturage | Développé pour la communauté</p>
+</footer>
+</body>
+</html>
