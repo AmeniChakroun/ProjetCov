@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ESPRIT Covoiturage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+
+</head>
+<body class="min-h-screen bg-[#f4f4f4] font-['Poppins']">
+
+  <!-- HEADER -->
+  <header class="bg-[#233675] text-white">
+    <div class="max-w-6xl mx-auto flex items-center justify-between h-16 px-8">
+      <a href="#" class="flex items-center h-full">
+        <img src="../images/logo.png" alt="Esprit Covoiturage" class="h-10 w-auto" />
+      </a>
+
+      <nav class="flex items-center gap-10 text-sm">
+        <a class="hover:text-yellow-400" href="#">Accueil</a>
+        <a class="hover:text-yellow-400" href="#">Covoiturages disponibles</a>
+        <a class="text-[#facc16]" href="formulaireRecherche.html">Recherche Covoiturages</a>
+        <a class="hover:text-yellow-400" href="#">Mes trajets</a>
+        <a class="hover:text-yellow-400" href="#">Profil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENU -->
+  <main class="max-w-3xl mx-auto py-10 px-4">
+    <!-- Titre + retour -->
+    <button
+      onclick="window.location.href='chercherTrajet.html'"
+      class="text-3xl text-[#233675] mb-2"
+    >
+      ←
+    </button>
+
+    <h1 class="text-2xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-6">
+      Filtrage Avancé
+    </h1>
+
+    <!-- Onglets -->
+    <div class="flex gap-8 border-b border-gray-200 mb-6 text-sm">
+      <a href="formulaireRecherche.html" class="pb-2 text-[#233675] font-['Poppins'] font-semibold">
+        Recherche personnalisée
+      </a>
+      
+     <button
+  class="pb-2 border-b-2 border-[#233675] text-[#233675] font-['Poppins'] font-semibold">
+  Réservation automatique par IA
+     </button>
+    </div>
+
+   <!-- Carte formulaire -->
+<div class="space-y-5">
+  <!-- Ville de départ -->
+  <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Ville de départ
+    </label>
+    <input
+      type="text"
+      placeholder="Entrez votre position actuelle"
+      class="w-full border border-[#2A7B6B] rounded-lg px-3 py-2 text-sm font-['Poppins']
+             focus:outline-none focus:border-[#233675] user-invalid:border-[#CC2525]"
+    />
+  </div>
+
+  <!-- Ville d'arrivée -->
+  <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Ville d’arrivée
+    </label>
+    <input
+      type="text"
+      placeholder="Entrez votre destination"
+      class="w-full border border-[#2A7B6B] rounded-lg px-3 py-2 text-sm font-['Poppins']
+             focus:outline-none focus:border-[#233675] user-invalid:border-[#CC2525]"
+    />
+  </div>
+
+  <!-- Date du trajet -->
+  <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Date du trajet
+    </label>
+    <input
+      type="date"
+      class="w-full border border-[#2A7B6B] rounded-lg px-3 py-2 text-sm font-['Poppins']
+             focus:outline-none focus:border-[#233675] user-invalid:border-[#CC2525]"
+    />
+  </div>
+
+  <!-- Heure du départ -->
+  <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Heure du départ
+    </label>
+    <input
+      type="time"
+      class="w-full border border-[#2A7B6B] rounded-lg px-3 py-2 text-sm font-['Poppins']
+             focus:outline-none focus:border-[#233675] user-invalid:border-[#CC2525]"
+    />
+  </div>
+
+  <!-- Nombre de places -->
+  <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mt-2">
+      Nombre de places
+    </label>
+    <select
+      required
+      class="w-full border font-['Poppins'] border-[#2A7B6B] rounded-lg px-3 py-2
+             text-sm text-black invalid:text-gray-400
+             focus:outline-none focus:border-[#233675]
+             user-invalid:border-[#CC2525]"
+    >
+      <option value="" disabled selected>
+        Vous pouvez choisir une à 4 places au maximum
+      </option>
+      <option>1 place</option>
+      <option>2 places</option>
+      <option>3 places</option>
+      <option>4 places</option>
+    </select>
+  </div>
+
+  <!-- Budget maximal -->
+ <div>
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Budget maximal
+    </label>
+    <select
+      required
+      class="w-full border font-['Poppins'] border-[#2A7B6B] rounded-lg px-3 py-2
+             text-sm text-black invalid:text-gray-400
+             focus:outline-none focus:border-[#233675]"
+    >
+      <option value="" disabled selected>Choisissez votre budget maximal</option>
+      <option>3 dt</option>
+      <option>4 dt</option>
+      <option>5 dt</option>
+      <option>6 dt</option>
+      <option>8 dt</option>
+      <option>10 dt</option>
+    </select>
+  </div>
+
+  <!-- Méthode de paiement -->
+  <div class="space-y-2">
+    <label class="block text-sm font-bold font-['Poppins'] text-[#233675] mb-1">
+      Méthode de paiement
+    </label>
+    <p class="text-xs text-gray-500 font-['Poppins']">
+      Choisissez la méthode qui vous convient
+    </p>
+
+    <div class="flex items-center gap-6">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="radio"
+          name="payment"
+          value="carte1"
+          class="w-4 h-4 accent-[#233675]"
+        />
+        <img src="../images/carte1.png" alt="Carte 1" class="h-8 w-auto" />
+      </label>
+
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="radio"
+          name="payment"
+          value="carte2"
+          class="w-4 h-4 accent-[#233675]"
+        />
+        <img src="../images/carte2.png" alt="Carte 2" class="h-12 w-auto" />
+      </label>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Checkbox IA -->
+ <div class="pt-4 flex justify-center">
+  <div class="flex items-center gap-2">
+    <input type="checkbox" id="ia" class="w-4 h-4" />
+    <label for="ia" class="text-xs text-gray-600 font-['Poppins']">
+      Conducteur vérifié
+    </label>
+  </div>
+</div>
+
+      <!-- Bouton principal -->
+      <div class="pt-4">
+        <button
+          class="w-full bg-[#facf15] text-white text-sm font-semibold py-3 rounded-full text-center"
+          onclick="window.location.href='detailPaiementIA.html'"
+          >
+          Reserver maintenant avec votre assistant IA
+        </button>
+      </div>
+    </div>
+  </main>
+  <!-- FOOTER -->
+  <footer class="bg-[#233675] text-white text-xs py-8 mt-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">ESPRIT COVOITURAGE</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">À propos</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Comment ça marche</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Charte de confiance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">SUPPORT</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Aide & FAQ</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Contactez-nous</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Conditions Générales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2  font-['Poppins'] text-sm text-[#FFD700]">COMMUNAUTÉ</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Actualités ESPRIT</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Événements covoiturage</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Devenir conducteur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold font-['Poppins'] mb-2 text-sm text-[#FFD700]">SUIVEZ-NOUS</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Facebook</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Instagram</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-t border-white/20 my-4">
+
+    <p class="text-center text-[11px] mt-2 opacity-80">
+      © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+    </p>
+  </footer>
+</body>
+</html>
