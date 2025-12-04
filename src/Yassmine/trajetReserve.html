@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>ESPRIT Covoiturage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<!-- HEADER -->
+ <header class="bg-[#233675] text-white">
+  <div class="max-w-6xl mx-auto flex items-center justify-between h-16 px-8">
+ <!-- Logo -->
+    <a href="#" class="flex items-center h-full">
+
+        <img src="../images/logo.png" class="h-14 w-auto scale-150"/>
+    </a>
+
+    <!-- Menu -->
+    <nav class="flex items-center gap-10 text-sm font-['Poppins']">
+      <a class="hover:text-[#FFD700]" href="#">Accueil</a>
+      <a class="hover:text-[#FFD700]" href="#">Covoiturages disponibles</a>
+      <a class="text-[#FFD700]" href="chercherTrajet.html">Recherche Covoiturages</a>
+      <a class="hover:text-[#FFD700]" href="#">Mes trajets</a>
+      <a class="hover:text-[#FFD700]" href="#">Profil</a>
+    </nav>
+  </div>
+</header>
+  <!-- CONTENU -->
+  <main class="max-w-5xl mx-auto py-8 px-4 space-y-6">
+
+    <!-- Retour + Titre -->
+    <button
+      onclick="window.location.href='resultatRecherche.html'"
+      class="text-3xl text-[#233675] mb-2"
+    >
+      ←
+    </button>
+
+    <h1 class="text-3xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-4">
+      Détails du trajet réservé
+    </h1>      
+<section class="bg-white rounded border border-[#0A3D62] px-6 py-4">
+  <!-- Ligne du haut : infos + boutons -->
+  <div class="flex justify-between items-start gap-6">
+    <!-- Colonne gauche : infos trajet -->
+    <div class="space-y-3 text-sm flex-1">
+      <!-- Conducteur -->
+     <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center">
+        <!-- Icône conducteur -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 -960 960 960"
+          class="w-8 h-8"
+          fill="#2A7B6B"
+        >
+          <path
+            d="M360-390q-21 0-35.5-14.5T310-440q0-21 14.5-35.5T360-490q21 0 35.5 14.5T410-440q0 21-14.5 35.5T360-390Zm240 0q-21 0-35.5-14.5T550-440q0-21 14.5-35.5T600-490q21 0 35.5 14.5T650-440q0 21-14.5 35.5T600-390ZM480-160q134 0 227-93t93-227q0-24-3-46.5T786-570q-21 5-42 7.5t-44 2.5q-91 0-172-39T390-708q-32 78-91.5 135.5T160-486v6q0 134 93 227t227 93Zm0 80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm-54-715q42 70 114 112.5T700-640q14 0 27-1.5t27-3.5q-42-70-114-112.5T480-800q-14 0-27 1.5t-27 3.5ZM177-581q51-29 89-75t57-103q-51 29-89 75t-57 103Z"
+          />
+        </svg>
+      </div>
+
+
+        <p class="text-xs">
+          <span class="font-bold font-['Poppins']">Conducteur :</span>
+          <span class="ml-1 font-['Poppins']">Yasmine Ben Belgacem</span>
+          <span class="ml-2 text-yellow-400 text-xs">★★★★★</span>
+        </p>
+      </div>
+
+      <!-- Voiture -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            class="w-5 h-5"
+            fill="#FFFFFF"
+          >
+            <path
+              d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z"
+            />
+          </svg>
+        </div>
+        <p class="text-xs">
+          <span class="font-bold font-['Poppins']">Voiture :</span>
+          <span class="ml-1 font-['Poppins']">Golf – Bleue</span>
+        </p>
+      </div>
+
+      <!-- Prix -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 -960 960 960"
+            class="w-4 h-4"
+            fill="#FFFFFF"
+          >
+            <path
+              d="M560-440q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM280-320q-33 0-56.5-23.5T200-400v-320q0-33 23.5-56.5T280-800h560q33 0 56.5 23.5T920-720v320q0 33-23.5 56.5T840-320H280Zm80-80h400q0-33 23.5-56.5T840-480v-160q-33 0-56.5-23.5T760-720H360q0 33-23.5 56.5T280-640v160q33 0 56.5 23.5T360-400Zm440 240H120q-33 0-56.5-23.5T40-240v-440h80v440h680v80Z"
+            />
+          </svg>
+        </div>
+        <p class="text-xs">
+          <span class="font-bold font-['Poppins']">Prix :</span>
+          <span class="ml-1">6 DT</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Colonne droite : boutons au-dessus de la ligne -->
+    <div class="flex flex-col items-end gap-3">
+      <button
+        class="bg-[#facf15]  text-white text-xs font-semibold px-8 py-2 rounded-full shadow-md font-['Poppins']"
+      >
+        Appeler
+      </button>
+      <button
+        class="bg-[#D53E3B] text-white text-xs font-semibold px-8 py-2 rounded-full shadow-md font-['Poppins']"
+      >
+        Annuler
+      </button>
+    </div>
+  </div>
+
+  <!-- Ligne horizontale sous les boutons -->
+  <hr class="mt-4 border-black" />
+
+  <!-- Trajet en dessous de la ligne -->
+  <div class="mt-3 flex items-center gap-3">
+    <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 -960 960 960"
+        class="w-5 h-5"
+        fill="#FFFFFF"
+      >
+        <path
+          d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Z"
+        />
+      </svg>
+    </div>
+    <div class="text-xs">
+      <p class="font-bold font-['Poppins'] text-m">Tunis → Ariana soghra</p>
+      <p class="text-black font-['Poppins'] text-xs">Durée estimée 45min</p>
+    </div>
+  </div>
+</section>
+ <!-- Message avec le conducteur -->
+  <h2 class="text-3xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-4">
+     Envoyer un message à votre conducteur
+    </h2> 
+    <section class="mt-8 space-y-4">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 px-8 py-6 space-y-7">
+    <!-- Ligne 1 : message côté conducteur -->
+    <div class="flex items-center gap-3">
+      <!-- Icône profil gauche -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 -960 960 960"
+           class="w-5 h-5 text-gray-700"
+           fill="#000000">
+        <path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
+      </svg>
+
+      <div class=" h-7 border border-black rounded-full w-3/5"></div>
+    </div>
+
+    <!-- Ligne 2 : message côté conducteur à droite -->
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex-1"></div>
+      <div class="h-7 border border-black rounded-full w-3/6"></div>
+
+      <!-- Icône profil droite -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 -960 960 960"
+           class="w-5 h-5 text-gray-700"
+           fill="#000000">
+        <path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
+      </svg>
+    </div>
+
+    <!-- Ligne 3 : message à gauche -->
+    <div class="flex items-center gap-3">
+      <!-- Icône profil gauche -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 -960 960 960"
+           class="w-5 h-5 text-gray-700"
+           fill="#000000">
+        <path d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm246-164q-59 0-99.5-40.5T340-580q0-59 40.5-99.5T480-720q59 0 99.5 40.5T620-580q0 59-40.5 99.5T480-440Zm0 360q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
+      </svg>
+
+      <div class=" h-7 border border-black rounded-full w-3/6"></div>
+    </div>
+
+    <!-- Ligne 4 : champ de saisie -->
+    <div class="flex items-center gap-3 border border-black rounded px-4 py-1">
+      <!-- Icône "add" à gauche -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 -960 960 960"
+           class="w-4 h-4 text-gray-700"
+           fill="#000000">
+        <path d="M440-280h80v-160h160v-80H520v-160h-80v160H280v80h160v160Zm40 200q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
+      </svg>
+
+      <!-- Icône micro -->
+      <svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 -960 960 960"
+  class="w-4 h-4 text-gray-700"
+  fill="#000000"
+>
+  <path
+    d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm0-240Zm-40 520v-123q-104-14-172-93t-68-184h80q0 83 58.5 141.5T480-320q83 0 141.5-58.5T680-520h80q0 105-68 184t-172 93v123h-80Zm40-360q17 0 28.5-11.5T520-520v-240q0-17-11.5-28.5T480-800q-17 0-28.5 11.5T440-760v240q0 17 11.5 28.5T480-480Z"
+  />
+</svg>
+      <input
+        type="text"
+        placeholder="Commencez la discussion maintenant …"
+        class="flex-1 text-xs text-gray-600 focus:outline-none font-['Poppins']"
+      />
+
+      <!-- Icône smiley -->
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 -960 960 960"
+           class="w-4 h-4 text-gray-700"
+           fill="#000000">
+        <path d="M620-520q25 0 42.5-17.5T680-580q0-25-17.5-42.5T620-640q-25 0-42.5 17.5T560-580q0 25 17.5 42.5T620-520Zm-280 0q25 0 42.5-17.5T400-580q0-25-17.5-42.5T340-640q-25 0-42.5 17.5T280-580q0 25 17.5 42.5T340-520Zm140 260q68 0 123.5-38.5T684-400h-66q-22 37-58.5 58.5T480-320q-43 0-79.5-21.5T342-400h-66q25 63 80.5 101.5T480-260Zm0 180q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/>
+      </svg>
+    </div>
+  </div>
+</section>  
+
+  </main>
+  <!-- FOOTER -->
+<footer class="bg-[#233675] text-white text-xs py-8 mt-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">ESPRIT COVOITURAGE</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">À propos</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Comment ça marche</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Charte de confiance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">SUPPORT</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Aide & FAQ</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Contactez-nous</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Conditions Générales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold mb-2  font-['Poppins'] text-sm text-[#FFD700]">COMMUNAUTÉ</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Actualités ESPRIT</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Événements covoiturage</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Devenir conducteur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-semibold font-['Poppins'] mb-2 text-sm text-[#FFD700]">SUIVEZ-NOUS</h4>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Facebook</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Instagram</a></li>
+          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-t border-white/20 my-4">
+
+    <p class="text-center text-[11px] mt-2 opacity-80">
+      © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+    </p>
+  </footer>
+</body>
+</html>
