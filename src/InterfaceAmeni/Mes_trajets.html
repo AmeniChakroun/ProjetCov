@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Covoiturage ESPRIT</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Police Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins'; }
+
+    /* Couleurs personnalisées proches de la maquette */
+    .nav-custom     { background-color: #233675; }
+    .badge-rounded  { border-radius: 9999px; }
+    .card-rounded   { border-radius: 24px; }
+    .perf-border    { border-color: #2A7B6B; border-width: 2px; }
+
+    /* Hauteur fixe des alertes */
+    .alert-height   { height: 160px; }
+    .title-contenu {
+      font-family:"Poppins", sans-serif;
+    }
+    .title-libre-baskerville {
+    font-family: "Libre Baskerville", serif;
+    }
+
+    .title-notif {
+  color: #233675;
+}
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="nav-custom text-white py-2 shadow-xl">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <a href="#" class="flex items-center gap-4">
+        <img src="ImageAmeni/log.png" alt="ESPRIT Covoiturage"
+             class="h-20 w-auto object-contain drop-shadow-lg" />
+      </a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-10 text-lg font-medium title-contenu">
+      <a href="#" class="hover:text-yellow-400 transition">Accueil</a>
+      <a href="#" class="hover:text-yellow-400 transition">Covoiturages disponibles</a>
+      <a href="#" class="hover:text-yellow-400 transition">Rechercher covoiturages</a>
+        <a href="#" class="hover:text-yellow-400 text-yellow-400 transition">Mes trajets</a>
+      <a href="#" class="hover:text-yellow-400 transition">Profil</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-6 py-10">
+
+  <!-- BARRE DE RECHERCHE -->
+  <div class="mb-10">
+    <div class="flex justify-end">
+      <div class="relative w-full max-w-md">
+        <div class="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <input
+          type="text"
+          placeholder="     Rechercher ..."
+          class="w-full pl-14 pr-8 py-4 bg-white rounded-full shadow-md
+                 text-gray-700 placeholder-gray-400 text-base
+                 focus:outline-none focus:ring-4 focus:ring-green-200 focus:shadow-lg
+                 transition-all duration-200"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS & ALERTES -->
+  <section class="mb-16">
+  <h2
+  class="title-libre-baskerville text-5xl md:text-16xl font-bold mb-10"
+  style="color:#233675;">Notifications & Alertes</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Rappel -->
+      <div class="alert-height rounded-2xl px-10 py-8 flex items-center gap-8 shadow-md"
+       style="background-color:#E7F6E7;">
+
+    <div class="w-14 h-14 bg-[#2F7D2F] rounded-full flex items-center justify-center text-white text-3xl font-bold">  ✓
+
+        </div>
+                <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Rappel.html" class="block">
+
+        <div class=" text-gray-1000 text-xl">
+          Rappel : Conducteur arrive dans 15mn
+        </div>
+        </a>
+      </div>
+
+      <!-- Modifié 1 -->
+      <div class="alert-height rounded-2xl px-10 py-8 flex items-center gap-8 shadow-md"
+       style="background-color:#FFF3CC;">
+    <div class="w-14 h-14 bg-[#F4B000] rounded-full flex items-center justify-center text-white text-3xl font-bold">  i
+        </div>
+        <div>
+          <div class="font-semibold text-gray-800 text-xl">Covoiturage modifié :</div>
+          <div class="text-gray-1000 text-xl">
+            Sokra → Esprit<br>
+            <span class="font-medium">Heure départ : 08:30h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modifié 2 -->
+      <div class="alert-height rounded-2xl px-10 py-8 flex items-center gap-8 shadow-md"
+       style="background-color:#FFF3CC;">
+    <div class="w-14 h-14 bg-[#F4B000] rounded-full flex items-center justify-center text-white text-3xl font-bold">  i
+        </div>
+        <div>
+          <div class="font-semibold text-gray-800 text-xl">Covoiturage modifié :</div>
+          <div class="text-gray-1000 text-xl">
+            Ariana → Esprit<br>
+            <span class="font-medium">Heure départ : 09:30h</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annulé -->
+      <div class="alert-height rounded-2xl px-10 py-8 flex items-center gap-8 shadow-md"
+       style="background-color:#FFD6D6;">
+
+    <div class="w-14 h-14 bg-[#F1433F] rounded-full flex items-center justify-center text-white text-3xl font-bold">
+       ✕
+        </div>
+                 <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Cov_annulé.html" class="block">
+
+        <div>
+          <div class="font-semibold text-gray-800 text-xl">Covoiturage annulé :</div>
+          <div class="text-gray-1000 text-xl">
+            Mornag → Esprit<br>
+            <span class="font-medium">Heure départ : 09:30h</span>
+          </div>
+        </div>
+      </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MES TRAJETS ACTIFS -->
+  <section class="mb-16"  >
+  <h2 class="title-libre-baskerville text-4xl md:text-5xl font-bold mb-10" style="color:#233675;" >
+    Mes trajets actifs
+  </h2>
+
+  <div class="bg-white rounded-2xl shadow-lg border border-3 border-[#2A7B6B] overflow-hidden ">
+  <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Trajet_Encours.html" class="block">
+  <div class="px-10 py-9">
+
+    <!-- Trajet + heure -->
+    <div class="flex justify-between items-start mb-5">
+      <div>
+        <h3 class="text-3xl font-bold text-[#233675]">Tunis → Ariana Soghra</h3>
+        <p class="text-black text-lg mt-2">
+          Conducteur : Ahmed B. - Places : 3
+        </p>
+      </div>
+      <div class="text-right">
+        <p class="text-base text-black">Aujourd'hui 08:00</p>
+      </div>
+    </div>
+
+    <!-- Séparateur -->
+    <hr class="border-black mb-8">
+
+    <!-- Statut En route + Bouton -->
+    <div class="flex flex-col sm:flex-row sm:items-center px-8 py-3 justify-between gap-6 bg-[#D9D9D9]/60 rounded-2xl">
+      
+  <!-- Badge En route avec icône voiture -->
+  <div class="flex items-center gap-4 bg-[#A3D56A]/30 text-black px-8 py-2 rounded-2xl text-lg">
+     <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#2A7B6B"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
+    En route – Arrivée dans 20 min
+  </div>
+
+ <!-- Bouton Détails -->
+      <button class="bg-amber-400 hover:bg-amber-500 text-white font-bold text-lg px-8 py-2 rounded-full shadow-xl transition-all transform hover:-translate-y-1 active:scale-95">
+        Détails
+      </button>
+
+</div>
+
+  </div>
+  </a>
+</div>
+</section>
+
+  <!-- À VENIR -->
+<section class="mb-20">
+  <h2 class="title-libre-baskerville text-4xl md:text-5xl font-bold mb-10" style="color:#233675;">
+      <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Cov_Avenir.html" class="block">
+À venir</a>
+  </h2>
+
+  <div class="space-y-8 ">
+
+    <!-- TRAJET 1 -->
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] overflow-hidden shadow-md">
+        <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Cov_Avenir.html" class="block">
+
+      <div class="px-10 py-8">
+
+        <div class="flex justify-between items-start mb-6">
+          <div>
+            <h3 class="text-2xl font-bold text-[#233675]">Manar → Ariana Soghra</h3>
+            <p class="text-black text-lg mt-2">Conducteur : Ahmed B. - Places : 3</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xl text-gray-800">14 Oct 09:30</p>
+          </div>
+        </div>
+
+        <!-- Trait séparateur -->
+        <hr class="border-black mb-8">
+
+        <!-- Barre du bas -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 px-8 py-3 bg-[#D9D9D9]/60 rounded-2xl">
+          <div class="flex items-center gap-4">
+            <div class="  rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="#EA3323"><path d="m482-200 114-113-114-113-42 42 43 43q-28 1-54.5-9T381-381q-20-20-30.5-46T340-479q0-17 4.5-34t12.5-33l-44-44q-17 25-25 53t-8 57q0 38 15 75t44 66q29 29 65 43.5t74 15.5l-38 38 42 42Zm165-170q17-25 25-53t8-57q0-38-14.5-75.5T622-622q-29-29-65.5-43T482-679l38-39-42-42-114 113 114 113 42-42-44-44q27 0 55 10.5t48 30.5q20 20 30.5 46t10.5 52q0 17-4.5 34T603-414l44 44ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Z"/></svg>
+
+            </div>
+            <span class=" text-gray-800 text-lg">Covoiturage modifié</span>
+          </div>
+
+          <button class="bg-amber-400 hover:bg-amber-500 text-white font-bold text-lg px-8 py-2 rounded-full shadow-xl transition-all transform hover:-translate-y-1 active:scale-95">
+        Détails
+      </button>
+        </div>
+      </a>
+      </div>
+    </div>
+
+    <!-- TRAJET 2 (identique, tu peux le dupliquer) -->
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] overflow-hidden shadow-md">
+              <a href="file:///C:/Users/user/Desktop/Integration_Web_Project/src/InterfaceAmeni/Cov_Avenir.html" class="block">
+
+      <div class="px-10 py-8">
+
+        <div class="flex justify-between items-start mb-6">
+          <div>
+            <h3 class="text-2xl font-bold text-[#233675]">Manar → Ariana Soghra</h3>
+            <p class="text-black text-lg mt-2">Conducteur : Ahmed B. - Places : 3</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xl text-gray-800">14 Oct 09:30</p>
+          </div>
+        </div>
+
+        <hr class="border-black mb-8">
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 px-8 py-3 bg-[#D9D9D9]/60 rounded-2xl">
+          <div class="flex items-center gap-4">
+            <div class="  rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="#EA3323"><path d="m482-200 114-113-114-113-42 42 43 43q-28 1-54.5-9T381-381q-20-20-30.5-46T340-479q0-17 4.5-34t12.5-33l-44-44q-17 25-25 53t-8 57q0 38 15 75t44 66q29 29 65 43.5t74 15.5l-38 38 42 42Zm165-170q17-25 25-53t8-57q0-38-14.5-75.5T622-622q-29-29-65.5-43T482-679l38-39-42-42-114 113 114 113 42-42-44-44q27 0 55 10.5t48 30.5q20 20 30.5 46t10.5 52q0 17-4.5 34T603-414l44 44ZM480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Z"/></svg>
+
+            </div>
+            <span class=" text-gray-800 text-lg">Covoiturage modifié</span>
+          </div>
+
+          <button class="bg-amber-400 hover:bg-amber-500 text-white font-bold text-lg px-8 py-2 rounded-full shadow-xl transition-all transform hover:-translate-y-1 active:scale-95">
+        Détails
+      </button>
+        </div>
+      </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- HISTORIQUE + MA PERFORMANCE -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-4">
+
+    <!-- HISTORIQUE -->
+    <div class="lg:col-span-2">
+      <h2 class="title-libre-baskerville text-4xl md:text-5xl font-bold mb-10" style="color:#233675;">
+    Historique</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+
+    <!-- Carte trajet terminé (à dupliquer) -->
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] shadow-lg overflow-hidden p-8 hover:shadow-xl transition-shadow text-center ">
+      <h3 class="text-2xl font-bold text-black mb-3">
+        Ariana Soghra → Lac 2
+      </h3>
+      <p class="text-black mb-1">Conducteur : Sarra B.</p>
+      <p class="text-black text-sm mb-6">24 Oct 16:30</p>
+
+      <div class="flex justify-center items-center gap-1 mb-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+
+    <!-- 5ème étoile : vide (contour uniquement) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 28 28" fill="none" stroke="#FACC15" stroke-width="2.5">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+  </div>
+      <div class="flex items-center gap-2 mb-5">
+        
+        <span class="text-black font-medium">Note : 4/5</span>
+      </div>
+
+      <hr class="border-black">
+<div class="flex items-center gap-2 mb-5">
+        <p class="text-black  mt-5">Status : terminé</p>
+        
+      </div>
+      
+    </div>
+
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] shadow-lg overflow-hidden p-8 hover:shadow-xl transition-shadow text-center">
+      <h3 class="text-2xl font-bold text-black mb-3">
+        Ariana Soghra → Sokkra
+      </h3>
+      <p class="text-black mb-1">Conducteur : Jawher M.</p>
+      <p class="text-black text-sm mb-6">04 Oct 16:30</p>
+
+      <div class="flex justify-center items-center gap-1 mb-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+      </div>
+      <div class="flex items-center gap-2 mb-5">
+        
+        <span class="text-black font-medium">Note : 5/5</span>
+      </div>
+
+      <hr class="border-black">
+
+      <div class="flex items-center gap-2 mb-5">
+        <p class="text-black  mt-5">Status : terminé</p>
+        
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] shadow-lg overflow-hidden p-8 hover:shadow-xl transition-shadow text-center">
+      <h3 class="text-2xl font-bold text-black mb-3">
+        Ariana Soghra → Marsa
+      </h3>
+      <p class="text-black mb-1">Conducteur : Mehdi S.</p>
+      <p class="text-black text-sm mb-6">01 Janvier 11:30</p>
+
+      <div class="flex justify-center items-center gap-1 mb-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+      </div>
+      <div class="flex items-center gap-2 mb-5">
+        
+        <span class="text-black font-medium">Note : 5/5</span>
+      </div>
+
+
+
+      <hr class="border-black">
+
+      <div class="flex items-center gap-2 mb-5">
+        <p class="text-black  mt-5">Status : terminé</p>
+        
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-[#2A7B6B] shadow-lg overflow-hidden p-8 hover:shadow-xl transition-shadow text-center">
+      <h3 class="text-2xl font-bold text-black mb-3">
+        Ariana Soghra → Marsa
+      </h3>
+      <p class="text-black mb-1">Conducteur : Yassine B.</p>
+      <p class="text-black text-sm mb-6">02 Janvier 12:30</p>
+
+      <div class="flex justify-center items-center gap-1 mb-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 26 26" fill="#FACC15">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 28 28" fill="none" stroke="#FACC15" stroke-width="2.5">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 28 28" fill="none" stroke="#FACC15" stroke-width="2.5">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" viewBox="0 0 28 28" fill="none" stroke="#FACC15" stroke-width="2.5">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+      </div>
+
+        <div class="flex items-center gap-2 mb-5">
+        
+        <span class="text-black font-medium">Note : 2/5</span>
+      </div>
+
+      <hr class="border-black">
+
+      <div class="flex items-center gap-2 mb-5">
+        <p class="text-black  mt-5">Status : terminé</p>
+        
+      </div>
+    </div>
+      </div>
+    </div>
+
+    <!-- MA PERFORMANCE -->
+    <div>
+      <h2 class="title-libre-baskerville text-xl md:text-5xl font-bold mb-10" style="color:#233675;">
+    MaPerformance</h2>
+
+      <div class="bg-white rounded-2xl border border-[#2A7B6B] shadow-lg overflow-hidden">
+
+  <!-- 32 Trajets effectués -->
+  <div class="flex items-center gap-6 px-16 py-12 border-b border-gray-200">
+    <div class="w-16 h-16 bg-[#2A7B6B] rounded-full flex items-center justify-center flex-shrink-0">
+       <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#FFFFFF"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
+    </div>
+    <div>
+      <p class="text-5xl font-bold text-[#233675]">32</p>
+      <p class="text-lg font-semibold text-[#233675]">Trajets effectués</p>
+    </div>
+  </div>
+
+  <!-- 5 Trajets annulés -->
+  <div class="flex items-center gap-6 px-16 py-12 border-b border-gray-200">
+    <div class="w-16 h-16 bg-[#2A7B6B] rounded-full flex items-center justify-center shadow-lg relative">
+  
+  <!-- Icône voiture -->
+  <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#FFFFFF"><path d="M636.76-274q23.24 0 38.74-15.75Q691-305.5 691-328q0-23.33-15.75-39.67Q659.5-384 637-384q-23.33 0-39.67 16.26Q581-351.47 581-328.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5Zm-391 0q23.24 0 38.74-15.75Q300-305.5 300-328q0-23.33-15.75-39.67Q268.5-384 246-384q-23.33 0-39.67 16.26Q190-351.47 190-328.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5Zm443.43-224Q610-498 554-554.01t-56-135.48Q498-768 554-824q56-56 135-56 80 0 135.5 55.5T880-689q0 80-55.81 135.5-55.82 55.5-135 55.5ZM674-659h35v-143h-35v143Zm17.5 85q9.5 0 16-6t6.5-16q0-10-6.6-16t-15.4-6q-11 1-16.5 7t-5.5 15.5q0 9.5 6 15.5t15.5 6ZM110-80q-12.75 0-21.37-8.63Q80-97.25 80-110v-324l85-256q5-14 16.78-22 11.78-8 26.22-8h228q-2 15-2 30t2 30H218l-55 166h362q36 30 79.5 46.5T695-431q27.29 0 53.65-5.5Q775-442 800-454v344q0 12.75-8.62 21.37Q782.75-80 770-80h-21q-12.33 0-20.66-9-8.34-9-8.34-21v-54H160v54q0 12.75-8.62 21.37Q142.75-80 130-80h-20Z"/></svg>
+
+</div>
+
+    <div>
+      <p class="text-5xl font-bold text-[#233675]">5</p>
+      <p class="text-lg font-semibold text-[#233675]">Trajets annulés</p>
+    </div>
+  </div>
+
+  <!-- 180km Distance Totale -->
+  <div class="flex items-center gap-6 px-16 py-12 border-b border-gray-200">
+    <div class="w-16 h-16 bg-[#2A7B6B] rounded-full flex items-center justify-center shadow-lg">
+  
+  <!-- Icône localisation -->
+  <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#FFFFFF"><path d="M480-80q-106 0-173-31t-67-79q0-26 23-49.5t63-38.5l45 42q-20 5-39 18.5T299-190q17 20 70.5 35T480-140q57 0 111-15t71-35q-14-15-35-28t-41-18l46-42q42 15 65 38.5t23 49.5q0 48-67 79T480-80Zm0-120Q340-304 270-402t-70-192q0-71 25.5-124.5t66-89.5q40.5-36 90-54t98.5-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Z"/></svg>
+
+
+</div>
+
+    <div>
+      <p class="text-5xl font-bold text-[#233675]">180km</p>
+      <p class="text-lg font-semibold text-[#233675]">Distance Totale</p>
+    </div>
+  </div>
+
+  <!-- 60 DT Argent/Économie -->
+  <div class="flex items-center gap-6 px-16 py-16">
+    <div class="w-16 h-16 bg-[#2A7B6B] rounded-full flex items-center justify-center shadow-lg">
+    <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#FFFFFF"><path d="M451-120v-84q-57-10-93.5-43.5T305-332l56-23q17 48 49 71.5t77 23.5q48 0 79-24t31-66q0-44-27.5-68T466-467q-72-23-107.5-61T323-623q0-55 35.5-92t92.5-42v-83h60v83q45 5 77.5 29.5T638-665l-56 24q-14-32-37.5-46.5T483-702q-46 0-73 21t-27 57q0 38 30 61.5T524-514q68 21 100.5 60.5T657-354q0 63-37 101.5T511-203v83h-60Z"/></svg>
+
+</div>
+
+
+    <div>
+      <p class="text-5xl font-bold text-[#233675]">60 DT</p>
+      <p class="text-lg font-semibold text-[#233675]">Argent/Économie</p>
+    </div>
+  </div>
+
+</div>
+  </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="nav-custom text-white py-12 mt-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          ESPRIT Covoiturage
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">À propos</a></li>
+          <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+          <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          Support
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+          <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+          <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          Communauté
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+          <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+          <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          Suivez-nous
+        </h3>
+        <div class="space-y-2 text-gray-200 text-sm">
+          <a href="#" class="block hover:text-white transition">Facebook</a>
+          <a href="#" class="block hover:text-white transition">Instagram</a>
+          <a href="#" class="block hover:text-white transition">LinkedIn</a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="border-gray-700 mb-6">
+
+    <div class="text-center text-gray-300 text-sm">
+      © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
