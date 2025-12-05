@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESPRIT Covoiturage - Connexion</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-10">
+
+    <!-- Icon -->
+    <div class="flex justify-center mb-5">
+      <img src="../images/logologin.png" alt="Logo ESPRIT Covoiturage" class="w-[140px] mx-auto" />
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-2xl font-bold text-center">ESPRIT COVOITURAGE</h1>
+    <p class="text-gray-500 text-center text-sm mt-1">Connectez-vous pour continuer</p>
+
+    <!-- Email -->
+    <div class="mt-6">
+      <label class="text-sm font-medium">Email</label>
+      <input type="email" placeholder="entrez votre email"
+             class="w-full mt-1 p-3 border rounded-lg focus:ring-2 focus:ring-yellow-400 focus:outline-none">
+    </div>
+
+    <!-- Password -->
+    <div class="mt-4">
+      <label class="text-sm font-medium">Mot de passe</label>
+      <input type="password" placeholder="entrez votre mot de passe"
+             class="w-full mt-1 p-3 border rounded-lg focus:ring-2 focus:ring-yellow-400 focus:outline-none">
+      <a href="#" class="text-sm text-blue-600 block text-right mt-1">Mot de passe oublié !</a>
+    </div>
+
+    <!-- Button -->
+    <a href="/src/index.html" class="w-full bg-yellow-400 hover:bg-yellow-500 transition text-white font-semibold py-3 rounded-full mt-4 shadow block text-center">
+      Se connecter
+    </a>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <div class="flex-grow h-px bg-gray-300"></div>
+      <span class="px-2 text-gray-500 text-sm">Ou s'inscrire avec</span>
+      <div class="flex-grow h-px bg-gray-300"></div>
+    </div>
+
+    <!-- Social Buttons -->
+    <div class="flex justify-between gap-3">
+      <button class="flex-1 flex items-center justify-center gap-2 border rounded-full py-2 shadow-sm hover:bg-gray-50">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5">
+        Google
+      </button>
+
+      <button class="flex-1 flex items-center justify-center gap-2 border rounded-full py-2 shadow-sm hover:bg-gray-50">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732223.png" class="w-5">
+        Outlook
+      </button>
+    </div>
+
+    <!-- Sign Up -->
+    <p class="text-center text-sm text-gray-600 mt-6">
+      Vous n'avez pas de compte?
+      <a href="/src/yassin/register.html" class="text-green-600 font-medium">S'inscrire</a>
+    </p>
+
+  </div>
+
+</body>
+</html>

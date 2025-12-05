@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>ESPRIT Covoiturage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-[#f4f4f4] font-sans">
+  <!-- NAVBAR -->
+  <nav class="bg-[#233675] text-white py-4 shadow-xl relative">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="/src/index.html">
+        <img src="/src/images/logo.png" alt="ESPRIT Covoiturage" class="h-16">
+      </a>
+
+      <!-- Menu desktop -->
+      <div class="hidden lg:flex gap-10 text-lg font-medium">
+        <a href="/src/index.html" class="hover:text-yellow-400">Accueil</a>
+        <a href="/src/mehdi/trouverTrajet.html" class="hover:text-yellow-400">Covoiturages disponibles</a>
+        <a href="/src/Yassmine/chercherTrajet.html" class="text-yellow-400">Rechercher covoiturages</a>
+        <a href="/src/InterfaceAmeni/Mes_trajets.html" class="hover:text-yellow-400">Mes trajets</a>
+        <a href="/src/yassin/login.html" class="hover:text-yellow-400">Profil</a>
+      </div>
+      <!-- Bouton hamburger -->
+      <button id="menuBtn" class="lg:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#233675] px-6 py-4 space-y-4 text-center">
+      <a href="/src/index.html" class="block hover:text-yellow-400">Accueil</a>
+      <a href="/src/mehdi/trouverTrajet.html" class="block hover:text-yellow-400">Covoiturages disponibles</a>
+      <a href="/src/Yassmine/chercherTrajet.html" class="block text-yellow-400">Rechercher covoiturages</a>
+      <a href="/src/InterfaceAmeni/Mes_trajets.html" class="block hover:text-yellow-400">Mes trajets</a>
+      <a href="/src/yassin/login.html" class="block hover:text-yellow-400">Profil</a>
+    </div>
+  </nav>
+
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-6 py-8">
+    <!-- Titre -->
+    <h1 class="font-bold font-['Libre_Baskerville'] text-[#233675] mb-6 text-2xl">
+      Chercher un trajet
+    </h1>
+
+    <!-- Bloc recherche -->
+    <section class="bg-[#f4f4f4] py-6">
+      <div class="max-w-4xl mx-auto">
+        <!-- ligne 1 : barre de recherche seule et centrée -->
+        <div class="flex justify-center mb-6">
+          <div class="relative w-full max-w-2xl">
+            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-[#2a7b6c]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" />
+              </svg>
+            </span>
+
+            <input type="text" placeholder="Rechercher un trajet ..."
+              class="w-full pl-12 pr-6 py-3 border border-gray-300 rounded-full text-base placeholder-gray-400 shadow-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- ligne 2 : texte + slider à gauche, select à droite -->
+        <div class="flex items-center justify-between gap-8">
+          <!-- bloc gauche -->
+          <div>
+            <span class="block mb-2 text-sm font-bold font-['Poppins'] text-[#233675]">
+              Places disponibles
+            </span>
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-gray-500">1</span>
+              <input type="range" min="1" max="4"
+                class="w-40 h-2 bg-gray-200 rounded-full appearance-none cursor-pointer accent-gray-600" />
+              <span class="text-xs text-gray-500">4</span>
+            </div>
+          </div>
+
+          <!-- bloc droite -->
+          <select
+            class="border border-[#2A7B6B] rounded-xl px-6 py-2 text-sm text-[#7f7f7f] font-['Poppins'] text-center focus:outline-none w-40">
+            <option selected disabled>Budget max</option>
+            <option>3 dt</option>
+            <option>4 dt</option>
+            <option>5 dt</option>
+            <option>6 dt</option>
+            <option>8 dt</option>
+            <option>10 dt</option>
+          </select>
+        </div>
+        <div class="mt-6 flex justify-center">
+          <a href="formulaireRecherche.html"
+            class="bg-[#facf15] text-white font-bold font-['Lato'] text-sm px-10 py-2 rounded-full shadow-sm ">
+            Filtrage avancé
+          </a>
+        </div>
+    </section>
+
+    <!-- Liste covoiturages -->
+    <section>
+      <h2 class="text-2xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-4">
+        Covoiturages disponibles
+      </h2>
+
+      <div class="space-y-4">
+        <!-- CARTE 1 -->
+        <article class="bg-white rounded-xl shadow-sm px-6 py-4 border border-[#2A7B6B]">
+          <div class="space-y-5">
+            <!-- Ligne titre + date -->
+            <div class="w-full flex items-center justify-between">
+              <p class="text-sm font-bold font-['Poppins'] text-[#233675]">
+                Tunis &gt; Ariana Soghra
+              </p>
+              <p class="text-[11px] font-['Poppins'] text-black whitespace-nowrap">
+                Aujourd’hui : 08:00
+              </p>
+            </div>
+
+            <p class="text-xs font-['Poppins'] text-black">
+              Conducteur: Ahmed B.
+            </p>
+
+            <div class="border-t border-black"></div>
+
+            <!-- Barre grise + bloc vert + bouton -->
+            <div class="flex items-center justify-between bg-[#D9D9D9] rounded-xl px-3 py-2">
+              <!-- Bloc vert (3 places -> un peu plus court) -->
+              <div class="flex items-center gap-2 bg-[#A3D56A] rounded-full px-4 py-2 w-2/3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 -960 960 960" fill="#2A7B6B">
+                  <path
+                    d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z" />
+                </svg>
+
+                <span class="text-xs text-black font-['Poppins']">
+                  3 places disponibles
+                </span>
+              </div>
+
+              <!-- Bouton -->
+              <button
+                class="bg-[#facf15] text-white text-xs font-semibold px-6 py-2 rounded-full shadow-md font-['Poppins']">
+                Détails
+              </button>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- CARTE 2 -->
+        <article class="bg-white rounded-xl shadow-sm px-6 py-4 border border-[#2A7B6B]">
+          <div class="space-y-5">
+            <!-- Ligne titre + date -->
+            <div class="w-full flex items-center justify-between">
+              <p class="text-sm font-bold font-['Poppins'] text-[#233675]">
+                Manar &gt; ESB
+              </p>
+              <p class="text-[11px] font-['Poppins'] text-black whitespace-nowrap">
+                Aujourd’hui : 08:30
+              </p>
+            </div>
+
+            <p class="text-xs font-['Poppins'] text-black">
+              Conducteur: Yasmine B.
+            </p>
+
+            <div class="border-t border-black"></div>
+
+            <!-- Barre grise + bloc vert + bouton -->
+            <div class="flex items-center justify-between bg-[#D9D9D9] rounded-xl px-3 py-2">
+              <!-- Bloc vert (4 places) -->
+              <div class="flex items-center gap-2 bg-[#A3D56A] rounded-full px-4 py-2 w-5/6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 -960 960 960" fill="#2A7B6B">
+                  <path
+                    d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z" />
+                </svg>
+
+                <span class="text-xs text-black font-['Poppins']">
+                  4 places disponibles
+                </span>
+              </div>
+
+              <!-- Bouton -->
+              <button
+                class="bg-[#facf15] text-white text-xs font-semibold px-6 py-2 rounded-full shadow-md font-['Poppins']">
+                Détails
+              </button>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- CARTE 3 -->
+        <article class="bg-white rounded-xl shadow-sm px-6 py-4 border border-[#2A7B6B]">
+          <!-- Colonne gauche -->
+          <div class="space-y-5">
+            <!-- Ligne titre + date -->
+            <div class="w-full flex items-center justify-between">
+              <p class="text-sm font-bold font-['Poppins'] text-[#233675]">
+                Esprit &gt; Les Berges du Lac 1
+              </p>
+              <p class="text-[11px] font-['Poppins'] text-black whitespace-nowrap">
+                Aujourd’hui : 18:00
+              </p>
+            </div>
+
+            <p class="text-xs font-['Poppins'] text-black">
+              Conducteur: Amene C.
+            </p>
+            <div class="border-t border-black"></div>
+
+            <!-- Barre grise + bloc vert + bouton -->
+            <div class="flex items-center justify-between bg-[#D9D9D9] rounded-xl px-3 py-2">
+              <!-- Bloc vert -->
+              <div class="flex items-center gap-2 bg-[#A3D56A] rounded-full px-4 py-2 w-1/1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 -960 960 960" fill="#2A7B6B">
+                  <path
+                    d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z" />
+                </svg>
+
+                <span class="text-xs text-black font-['Poppins']">
+                  1 Place disponible
+                </span>
+              </div>
+
+              <!-- Bouton à DROITE mais dans la partie grise -->
+              <button
+                class="bg-[#facf15] text-white text-xs font-semibold px-6 py-2 rounded-full shadow-md font-['Poppins']">
+                Détails
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="nav-custom text-white py-12 mt-20 bg-[#233776] ">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            ESPRIT Covoiturage
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">À propos</a></li>
+            <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+            <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Support
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+            <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Communauté
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+            <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+            <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
+          </ul>
+        </div>
+
+        <div class="max-w-xs">
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-6">
+            Suivez-nous
+          </h3>
+
+          <div class="space-y-4 text-gray-200 text-sm">
+            <!-- Facebook -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" height="30px" width="30px"
+                viewBox="-337 273 123.5 256">
+                <path
+                  d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 -0.5 25 25" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="16" cy="9" r="1" fill="#ffffff" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="#" class="flex items-center gap-4 hover:text-white transition ml-1">
+              <svg width="25px" height="25px" viewBox="0 0 22 22" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.381c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.381h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 1.121-2.5 2.5v5.5h-3v-10h3v1.462c.414-.828 1.294-1.462 2.5-1.462 1.933 0 3.5 1.567 3.5 3.5v6.5z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-gray-700 mb-6">
+
+      <div class="text-center text-gray-300 text-sm">
+        © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("menuBtn").onclick = function () {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+  </script>
+
+</body>
+
+</html>

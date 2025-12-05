@@ -1,12 +1,420 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./src/output.css">
-  <title>Projet intégration</title>
+  <title>ESPRIT Covoiturage</title>
+
+  <!-- Police Google : Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/heroicons@2.1.1/dist/heroicons.js"></script>
+
+
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+    }
+  </style>
 </head>
-<body class="bg-slate-900 text-white">
-  <h1 class="text-3xl font-bold">Hello Tailwind</h1>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <nav class="bg-[#233675] text-white py-4 shadow-xl relative">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="/src/index.html">
+        <img src="/src/images/logo.png" alt="ESPRIT Covoiturage" class="h-16">
+      </a>
+
+      <!-- Menu desktop -->
+      <div class="hidden lg:flex gap-10 text-lg font-medium">
+        <a href="/src/index.html" class="text-yellow-400">Accueil</a>
+        <a href="/src/mehdi/trouverTrajet.html" class="hover:text-yellow-400">Covoiturages disponibles</a>
+        <a href="/src/Yassmine/chercherTrajet.html" class="hover:text-yellow-400">Rechercher covoiturages</a>
+        <a href="/src/InterfaceAmeni/Mes_trajets.html" class="hover:text-yellow-400">Mes trajets</a>
+        <a href="/src/yassin/login.html" class="hover:text-yellow-400">Profil</a>
+      </div>
+      <!-- Bouton hamburger -->
+      <button id="menuBtn" class="lg:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#233675] px-6 py-4 space-y-4 text-center">
+      <a href="/src/index.html" class="block text-yellow-400">Accueil</a>
+      <a href="/src/mehdi/trouverTrajet.html" class="block hover:text-yellow-400">Covoiturages disponibles</a>
+      <a href="/src/Yassmine/chercherTrajet.html" class="block hover:text-yellow-400">Rechercher covoiturages</a>
+      <a href="/src/InterfaceAmeni/Mes_trajets.html" class="block hover:text-yellow-400">Mes trajets</a>
+      <a href="/src/yassin/login.html" class="block hover:text-yellow-400">Profil</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative">
+    <img src="InterfacesJawher/images/hero-bg.PNG" class="w-full h-[670px] object-cover" alt="bg">
+
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-black px-6">
+      <h1 class="text-2xl md:text-3xl font-semibold leading-snug mt-20">
+        ESPRIT Covoiturage : Votre Communauté Covoiturage Étudiant en Tunisie
+      </h1>
+      <p class="mt-2 text-gray-700">
+        Simplifiez vos trajets, économisez et rencontrez d'autres étudiants.
+      </p>
+
+      <!-- Recherche -->
+      <!-- Barre de recherche -->
+      <div class="bg-white shadow-md rounded-full flex items-center 
+                  mt-6 p-3 w-full max-w-xl border border-gray-200 
+                  focus-within:border-[#2A7B6B] transition-all">
+
+        <!-- Icône de recherche -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6 text-[#2A7B6B]">
+          <path d="M8.25 10.875a2.625 2.625 0 1 1 5.25 0 2.625 2.625 0 0 1-5.25 0Z" />
+          <path fill-rule="evenodd"
+            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.125 4.5a4.125 4.125 0 1 0 2.338 7.524l2.007 2.006a.75.75 0 1 0 1.06-1.06l-2.006-2.007a4.125 4.125 0 0 0-3.399-6.463Z"
+            clip-rule="evenodd" />
+        </svg>
+
+        <input type="text" placeholder="Ville de départ ou d'arrivée" class="flex-1 px-4 text-gray-700 placeholder-gray-400 
+                bg-transparent outline-none">
+
+
+
+      </div>
+
+      <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6 px-6 mt-10">
+
+        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            class="h-16 mx-auto mb-4 text-[#2A7B6B]">
+            <path
+              d="M10.464 8.746c.227-.18.497-.311.786-.394v2.795a2.252 2.252 0 0 1-.786-.393c-.394-.313-.546-.681-.546-1.004 0-.323.152-.691.546-1.004ZM12.75 15.662v-2.824c.347.085.664.228.921.421.427.32.579.686.579.991 0 .305-.152.671-.579.991a2.534 2.534 0 0 1-.921.42Z" />
+            <path fill-rule="evenodd"
+              d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v.816a3.836 3.836 0 0 0-1.72.756c-.712.566-1.112 1.35-1.112 2.178 0 .829.4 1.612 1.113 2.178.502.4 1.102.647 1.719.756v2.978a2.536 2.536 0 0 1-.921-.421l-.879-.66a.75.75 0 0 0-.9 1.2l.879.66c.533.4 1.169.645 1.821.75V18a.75.75 0 0 0 1.5 0v-.81a4.124 4.124 0 0 0 1.821-.749c.745-.559 1.179-1.344 1.179-2.191 0-.847-.434-1.632-1.179-2.191a4.122 4.122 0 0 0-1.821-.75V8.354c.29.082.559.213.786.393l.415.33a.75.75 0 0 0 .933-1.175l-.415-.33a3.836 3.836 0 0 0-1.719-.755V6Z"
+              clip-rule="evenodd" />
+          </svg>
+          <h3 class="font-semibold text-lg">Économique & écologique</h3>
+          <p class="text-gray-600 mt-2">Réduisez vos frais tout en protégeant l’environnement.</p>
+        </div>
+
+        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#2A7B6B" class="h-16 mx-auto mb-4 ">
+            <path
+              d="M484-120q-17 0-28.5-11.5T444-160q0-7 3-14.5t9-13.5l185-185-29-29-184 185q-6 6-13 9t-15 3q-17 0-28.5-11.5T360-245q0-10 3-16.5t8-11.5l185-185-28-28-185 184q-6 6-13 9t-16 3q-16 0-28-12t-12-28q0-8 3-15t9-13l185-185-29-28-184 185q-5 5-12 8t-17 3q-17 0-28.5-11.5T189-415q0-8 3-15t9-13l223-223 150 151q11 11 26 17.5t30 6.5q32 0 56-22.5t24-57.5q0-14-5-29t-18-28L508-807q17-16 38-24.5t42-8.5q26 0 48 8.5t40 26.5l169 170q18 18 26.5 40t8.5 51q0 20-9 40.5T845-466L512-132q-8 8-14 10t-14 2ZM141-440l-26-26q-17-16-26-38t-9-46q0-26 10-48t25-37l169-170q16-16 38-25.5t43-9.5q27 0 48 7.5t41 27.5l205 205q6 6 9 13t3 15q0 16-12 28t-28 12q-9 0-15-2.5t-13-9.5L423-722 141-440Z" />
+          </svg>
+          <h3 class="font-semibold text-lg">Communauté étudiante</h3>
+          <p class="text-gray-600 mt-2">Rencontrez et voyagez avec vos camarades.</p>
+        </div>
+
+        <div class="bg-white shadow-md rounded-xl p-6 text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            class="h-16 mx-auto mb-4 text-[#2A7B6B] ">
+            <path fill-rule="evenodd"
+              d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+              clip-rule="evenodd" />
+          </svg>
+          <h3 class="font-semibold text-lg">Simple & rapide</h3>
+          <p class="text-gray-600 mt-2">Réservez ou proposez un trajet en quelques clics.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="py-10 bg-white">
+    <h2 class="text-center text-2xl font-semibold">Comment ça marche ?</h2>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 mt-10 px-6">
+
+      <div class="text-center shadow-md rounded-xl p-6">
+        <img src="InterfacesJawher/images/step1.png" class="h-50 mx-auto mb-4">
+
+      </div>
+
+      <div class="text-center shadow-md rounded-xl p-6">
+        <img src="InterfacesJawher/images/step2.png" class="h-50 mx-auto mb-4">
+
+      </div>
+
+      <div class="text-center shadow-md rounded-xl p-6">
+        <img src="InterfacesJawher/images/step3.png" class="h-50 mx-auto mb-4">
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONDUCTEURS DE CONFIANCE -->
+  <!-- CONDUCTEURS DE CONFIANCE -->
+  <section class="py-14 bg-gray-50">
+    <h2 class="text-center text-2xl font-semibold">Conducteurs de Confiance</h2>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 mt-10 px-6">
+
+      <!-- Conducteur 1 -->
+      <div class="bg-white shadow-md rounded-xl p-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300 flex-shrink-0"></div>
+          <div>
+            <p class="font-semibold">Yasmine K. <span class="text-sm text-gray-600">(Info)</span></p>
+            <p class="text-gray-600">50 trajets réalisés</p>
+            <div class="text-yellow-400 mt-1">
+              ★★★★★
+            </div>
+          </div>
+        </div>
+        <button
+          class="rounded-full bg-yellow-400 text-[#0D3970] font-semibold px-6 py-2 hover:bg-yellow-500 transition">
+          Voir profil
+        </button>
+      </div>
+
+      <!-- Conducteur 2 -->
+      <div class="bg-white shadow-md rounded-xl p-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300 flex-shrink-0"></div>
+          <div>
+            <p class="font-semibold">Fares L. <span class="text-sm text-gray-600">(Génie Civil)</span></p>
+            <p class="text-gray-600">33 trajets réalisés</p>
+            <div class="text-yellow-400 mt-1">
+              ★★★★☆
+            </div>
+          </div>
+        </div>
+        <button
+          class="rounded-full bg-yellow-400 text-[#0D3970] font-semibold px-6 py-2 hover:bg-yellow-500 transition">
+          Voir profil
+        </button>
+      </div>
+
+      <!-- Conducteur 3 -->
+      <div class="bg-white shadow-md rounded-xl p-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300 flex-shrink-0"></div>
+          <div>
+            <p class="font-semibold">Mohamed A. <span class="text-sm text-gray-600">(Maths)</span></p>
+            <p class="text-gray-600">40 trajets réalisés</p>
+            <div class="text-yellow-400 mt-1">
+              ★★★★☆
+            </div>
+          </div>
+        </div>
+        <button
+          class="rounded-full bg-yellow-400 text-[#0D3970] font-semibold px-6 py-2 hover:bg-yellow-500 transition">
+          Voir profil
+        </button>
+      </div>
+
+      <!-- Conducteur 4 -->
+      <div class="bg-white shadow-md rounded-xl p-6 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300 flex-shrink-0"></div>
+          <div>
+            <p class="font-semibold">Sara B. <span class="text-sm text-gray-600">(Physique)</span></p>
+            <p class="text-gray-600">28 trajets réalisés</p>
+            <div class="text-yellow-400 mt-1">
+              ★★★★☆
+            </div>
+          </div>
+        </div>
+        <button
+          class="rounded-full bg-yellow-400 text-[#0D3970] font-semibold px-6 py-2 hover:bg-yellow-500 transition">
+          Voir profil
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- TRAJETS POPULAIRES -->
+  <!-- TRAJETS POPULAIRES -->
+  <!-- Section Trajets Populaires corrigée selon l'image fournie -->
+  <section class="py-14 bg-gray-100">
+    <h2 class="text-center text-2xl font-semibold text-[#0D3970] mb-10">
+      Nos Trajets les Plus Populaires
+    </h2>
+
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-6 px-6">
+
+      <!-- Trajet 1 -->
+      <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+        <h3 class="font-bold text-lg text-[#2A7B6B]">Campus Ghazela - Tunis Centre</h3>
+        <p class="text-sm text-gray-700 mt-2">Départ : 17:30 | 3 places restantes</p>
+        <p class="text-blue-900 font-bold mt-4">5 TND</p>
+        <p class="text-center text-gray-500 text-sm mt-4 border-t pt-3">Proposé par : <strong>Ahmed M.</strong></p>
+      </div>
+
+      <!-- Trajet 2 -->
+      <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+        <h3 class="font-bold text-lg text-[#2A7B6B]">Ariana - Campus Ghazela</h3>
+        <p class="text-sm text-gray-700 mt-2">Départ : 07:45 | 2 places restantes</p>
+        <p class="text-blue-900 font-bold mt-4">4 TND</p>
+        <p class="text-center text-gray-500 text-sm mt-4 border-t pt-3">Proposé par : <strong>Sarra T.</strong></p>
+      </div>
+
+      <!-- Trajet 3 -->
+      <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200">
+        <h3 class="font-bold text-lg text-[#2A7B6B]">Lac 2 - Campus Ghazela</h3>
+        <p class="text-sm text-gray-700 mt-2">Départ : 08:00 | 1 place restante</p>
+        <p class="text-blue-900 font-bold mt-4">6 TND</p>
+        <p class="text-center text-gray-500 text-sm mt-4 border-t pt-3">Proposé par : <strong>Houssem B.</strong></p>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- Section TÉMOIGNAGES modifiée selon l'image fournie -->
+  <section class="py-14 bg-gray-50">
+    <h2 class="text-center text-2xl font-semibold text-[#0D3970]">Ce Que Nos Étudiants Disent</h2>
+
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 mt-10 px-6">
+
+      <!-- Témoignage 1 -->
+      <div class="bg-white shadow-md rounded-xl p-6">
+        <p class="italic text-gray-700">
+          "Ce service a changé mes trajets quotidiens. C'est sécurisant et j’économise énormément sur le transport !
+          Bravo l’ESPRIT."
+        </p>
+
+        <div class="flex items-center mt-6 gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300"></div>
+          <div>
+            <p class="font-semibold text-[#0D3970]">Yasmine K. <span class="text-gray-600">(Info)</span></p>
+            <p class="text-yellow-400 mt-1">★★★★★</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Témoignage 2 -->
+      <div class="bg-white shadow-md rounded-xl p-6">
+        <p class="italic text-gray-700">
+          "Super pour rencontrer de nouvelles personnes de l’école. Les chauffeurs sont ponctuels et les prix
+          imbattables."
+        </p>
+
+        <div class="flex items-center mt-6 gap-4">
+          <div class="h-14 w-14 rounded-full bg-gray-300"></div>
+          <div>
+            <p class="font-semibold text-[#0D3970]">Fares L. <span class="text-gray-600">(Génie Civil)</span></p>
+            <p class="text-yellow-400 mt-1">★★★★☆</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="nav-custom text-white py-12 mt-20 bg-[#233776] ">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            ESPRIT Covoiturage
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">À propos</a></li>
+            <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+            <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Support
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+            <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Communauté
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+            <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+            <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
+          </ul>
+        </div>
+
+        <div class="max-w-xs">
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-6">
+            Suivez-nous
+          </h3>
+
+          <div class="space-y-4 text-gray-200 text-sm">
+            <!-- Facebook -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" height="30px" width="30px"
+                viewBox="-337 273 123.5 256">
+                <path
+                  d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 -0.5 25 25" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="16" cy="9" r="1" fill="#ffffff" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="#" class="flex items-center gap-4 hover:text-white transition ml-1">
+              <svg width="25px" height="25px" viewBox="0 0 22 22" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.381c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.381h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 1.121-2.5 2.5v5.5h-3v-10h3v1.462c.414-.828 1.294-1.462 2.5-1.462 1.933 0 3.5 1.567 3.5 3.5v6.5z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-gray-700 mb-6">
+
+      <div class="text-center text-gray-300 text-sm">
+        © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById("menuBtn").onclick = function () {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+  </script>
+
 </body>
+
 </html>

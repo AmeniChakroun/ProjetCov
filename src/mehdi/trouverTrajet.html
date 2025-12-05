@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/output.css" />
+  <title>ESPRIT Covoiturage</title>
+</head>
+
+<body class="min-h-screen bg-[#f5f6fa] font-sans flex flex-col">
+
+  <!-- NAVBAR (identique à tes autres pages) -->
+  <nav class="bg-[#233675] text-white py-4 shadow-xl relative">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="/src/index.html">
+        <img src="/src/images/logo.png" alt="ESPRIT Covoiturage" class="h-16">
+      </a>
+
+      <!-- Menu desktop -->
+      <div class="hidden lg:flex gap-10 text-lg font-medium">
+        <a href="/src/index.html" class="hover:text-yellow-400">Accueil</a>
+        <a href="/src/mehdi/trouverTrajet.html" class="text-yellow-400">Covoiturages disponibles</a>
+        <a href="/src/Yassmine/chercherTrajet.html" class="hover:text-yellow-400">Rechercher covoiturages</a>
+        <a href="/src/InterfaceAmeni/Mes_trajets.html" class="hover:text-yellow-400">Mes trajets</a>
+        <a href="/src/yassin/login.html" class="hover:text-yellow-400">Profil</a>
+      </div>
+      <!-- Bouton hamburger -->
+      <button id="menuBtn" class="lg:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#233675] px-6 py-4 space-y-4 text-center">
+      <a href="/src/index.html" class="block hover:text-yellow-400">Accueil</a>
+      <a href="/src/mehdi/trouverTrajet.html" class="block text-yellow-400">Covoiturages disponibles</a>
+      <a href="/src/Yassmine/chercherTrajet.html" class="block hover:text-yellow-400">Rechercher covoiturages</a>
+      <a href="/src/InterfaceAmeni/Mes_trajets.html" class="block hover:text-yellow-400">Mes trajets</a>
+      <a href="/src/yassin/login.html" class="block hover:text-yellow-400">Profil</a>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <main class="flex-grow max-w-7xl mx-auto px-6 mt-10 mb-16">
+
+    <!-- SEARCH BAR + BUTTON -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="relative w-full max-w-md">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" />
+          </svg>
+        </span>
+
+        <input type="text" placeholder="Trouver un trajet" class="w-3/5 h-10 pl-10 pr-4 rounded-full border-2 border-[#002b7f]
+          text-center placeholder:text-sm" />
+      </div>
+
+      <!-- Add Button -->
+      <a href="/src/yassin/ajouterTrajet.html"
+        class="w-8 h-8 flex items-center justify-center 
+        rounded-full border-[1.5px] border-[#0D3970] text-[#0D3970] hover:bg-[#0D3970] hover:text-white transition-colors">
+        <span class="text-lg leading-none font-extrabold">+</span>
+      </a>
+
+    </div>
+
+    <!-- GRID PRINCIPALE (CARTE + LISTE TRAJETS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- COLONNE GAUCHE : CARTE -->
+      <section class="bg-white rounded-xl shadow-sm p-4 h-fit">
+        <h2 class="font-semibold text-sm mb-1">Carte interactive</h2>
+        <p class="text-xs text-gray-500 mb-3">Filtrez par destination</p>
+
+        <div class="w-full h-100 rounded-lg overflow-hidden">
+          <iframe class="w-full h-full border-0" loading="lazy" allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3237.6519!2d10.17!3d36.80!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd34%3A0x0!2sTunis!5e0!3m2!1sfr!2sfr!4v0000000000">
+          </iframe>
+        </div>
+
+      </section>
+
+      <!-- COLONNE DROITE : LISTE TRAJETS -->
+      <section class="col-span-2">
+
+        <!-- TITRE -->
+        <p class="text-black text-xl font-bold mb-4 text-center">4 trajets disponibles</p>
+
+        <!-- GRID DES CARTES -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- CARD 1 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Tunis → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Yassmine – 18 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">3 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">3 DT</span>
+            <a href="detailsTrajet.html"
+              class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md inline-block text-center">
+              Voir plus
+            </a>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Tunis → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Yassmine – 18 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">3 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">3 DT</span>
+            <a href="detailsTrajet.html"
+              class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md inline-block text-center">
+              Voir plus
+            </a>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">La Marsa → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Sarra – 22 trajets réalisés ★★★★★</p>
+            <p class="text-sm mt-3">1 place disponible</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">4 DT</span>
+            <a href="detailsTrajet.html"
+              class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md inline-block text-center">
+              Voir plus
+            </a>
+          </article>
+
+          <!-- CARD 4 -->
+          <article class="bg-white rounded-xl shadow-sm p-6 flex flex-col">
+            <h3 class="font-semibold">Ariana → El Ghazala</h3>
+            <p class="text-sm text-gray-500">Mohamed – 9 trajets réalisés ★★★★☆</p>
+            <p class="text-sm mt-3">2 places disponibles</p>
+
+            <span class="text-[#ffbf05] font-bold mt-2 mb-4">2.5 DT</span>
+            <a href="detailsTrajet.html"
+              class="bg-[#ffbf05] text-white text-sm font-semibold px-6 py-2 rounded-md inline-block text-center">
+              Voir plus
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="nav-custom text-white py-12 mt-20 bg-[#233776] ">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            ESPRIT Covoiturage
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">À propos</a></li>
+            <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+            <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Support
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+            <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Communauté
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+            <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+            <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
+          </ul>
+        </div>
+
+        <div class="max-w-xs">
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-6">
+            Suivez-nous
+          </h3>
+
+          <div class="space-y-4 text-gray-200 text-sm">
+            <!-- Facebook -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" height="30px" width="30px"
+                viewBox="-337 273 123.5 256">
+                <path
+                  d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 -0.5 25 25" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="16" cy="9" r="1" fill="#ffffff" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="#" class="flex items-center gap-4 hover:text-white transition ml-1">
+              <svg width="25px" height="25px" viewBox="0 0 22 22" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.381c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.381h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 1.121-2.5 2.5v5.5h-3v-10h3v1.462c.414-.828 1.294-1.462 2.5-1.462 1.933 0 3.5 1.567 3.5 3.5v6.5z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-gray-700 mb-6">
+
+      <div class="text-center text-gray-300 text-sm">
+        © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("menuBtn").onclick = function () {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+  </script>
+
+</body>
+
+</html>
