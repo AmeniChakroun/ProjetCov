@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,40 +14,64 @@
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
-    body { font-family: 'Poppins', sans-serif; }
-    .title-baskerville { font-family: 'Libre Baskerville', serif; }
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .title-baskerville {
+      font-family: 'Libre Baskerville', serif;
+    }
+
     .demo {
       width: 120px;
       height: 120px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:#0F86C6; /* bleu de fond pour comparaison */
-      padding:12px;
-      border-radius:6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0F86C6;
+      /* bleu de fond pour comparaison */
+      padding: 12px;
+      border-radius: 6px;
     }
   </style>
 </head>
 
 <body class="bg-gray-50">
 
-  <!-- NAVBAR (identique à tes autres pages) -->
-  <nav class="bg-[#233675] text-white py-4 shadow-xl">
+  <!-- NAVBAR  -->
+  <nav class="bg-[#233675] text-white py-4 shadow-xl relative">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
-      <div class="flex items-center gap-6">
-        <a href="#" class="flex items-center gap-4">
-          <img src="ImageAmeni/log.png" alt="ESPRIT Covoiturage" class="h-16 w-auto">
-        </a>
+
+      <!-- Logo -->
+      <a href="/src/index.html">
+        <img src="/src/images/logo.png" alt="ESPRIT Covoiturage" class="h-16">
+      </a>
+
+      <!-- Menu desktop -->
+      <div class="hidden lg:flex gap-10 text-lg font-medium">
+        <a href="/src/index.html" class="hover:text-yellow-400">Accueil</a>
+        <a href="/src/mehdi/trouverTrajet.html" class="hover:text-yellow-400">Covoiturages disponibles</a>
+        <a href="/src/Yassmine/chercherTrajet.html" class="hover:text-yellow-400">Rechercher covoiturages</a>
+        <a href="/src/InterfaceAmeni/Mes_trajets.html" class="text-yellow-400">Mes trajets</a>
+        <a href="/src/yassin/login.html" class="hover:text-yellow-400">Profil</a>
       </div>
-      <div class="hidden lg:flex items-center gap-10 text-lg font-medium">
-        <a href="#" class="hover:text-yellow-400 transition">Accueil</a>
-        <a href="#" class="hover:text-yellow-400 transition">Covoiturages disponibles</a>
-        <a href="#" class="hover:text-yellow-400 transition">Rechercher covoiturages</a>
-        <a href="#" class="hover:text-yellow-400 text-yellow-400 transition">Mes trajets</a>
-        <a href="#" class="hover:text-yellow-400 transition">Profil</a>
-      </div>
+      <!-- Bouton hamburger -->
+      <button id="menuBtn" class="lg:hidden">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Menu mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#233675] px-6 py-4 space-y-4 text-center">
+      <a href="/src/index.html" class="block hover:text-yellow-400">Accueil</a>
+      <a href="/src/mehdi/trouverTrajet.html" class="block hover:text-yellow-400">Covoiturages disponibles</a>
+      <a href="/src/Yassmine/chercherTrajet.html" class="block hover:text-yellow-400">Rechercher covoiturages</a>
+      <a href="/src/InterfaceAmeni/Mes_trajets.html" class="block text-yellow-400">Mes trajets</a>
+      <a href="/src/yassin/login.html" class="block hover:text-yellow-400">Profil</a>
     </div>
   </nav>
+
 
   <main class="max-w-7xl mx-auto px-6 py-12">
     <br>
@@ -62,237 +87,319 @@
       <!-- COLONNE GAUCHE : Détails de l'annulation -->
       <div class="space-y-8">
 
-  <!-- UN SEUL BLOC : Alerte rouge + détails (exactement comme dans la capture) -->
-<div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-gray-200">
+        <!-- UN SEUL BLOC : Alerte rouge + détails (exactement comme dans la capture) -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-gray-200">
 
-  <!-- PARTIE ROUGE EN HAUT (fixée sur la box blanche) -->
-  <div class="title-baskerville bg-[#EA3323] text-white px-10 py-8 text-center  text-2xl font-semibold">
-    Votre trajet a été annulé
-  </div>
+          <!-- PARTIE ROUGE EN HAUT (fixée sur la box blanche) -->
+          <div class="title-baskerville bg-[#EA3323] text-white px-10 py-8 text-center  text-2xl font-semibold">
+            Votre trajet a été annulé
+          </div>
 
-  <!-- PARTIE BLANCHE EN DESSOUS (même conteneur) -->
-  <div class="p-8">
+          <!-- PARTIE BLANCHE EN DESSOUS (même conteneur) -->
+          <div class="p-8">
 
-    <div class="space-y-7 text-lg">
+            <div class="space-y-7 text-lg">
 
-      <div>
-        <span class="text-2xl font-bold text-gray-900">Trajet concerné :</span>
-        <span class="ml-3 text-black">Sokra → Esprit</span>
-      </div>
+              <div>
+                <span class="text-2xl font-bold text-gray-900">Trajet concerné :</span>
+                <span class="ml-3 text-black">Sokra → Esprit</span>
+              </div>
 
-      <div>
-        <span class="text-2xl font-bold text-gray-900">Départ initial :</span>
-        <span class="ml-3 text-black">09h30</span>
-      </div>
+              <div>
+                <span class="text-2xl font-bold text-gray-900">Départ initial :</span>
+                <span class="ml-3 text-black">09h30</span>
+              </div>
 
-      <!-- Conducteur -->
-      <div class="flex items-center gap-5">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px" fill="#233675"><path d="M353.77-383q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5Zm253 0q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5ZM480-140q142.38 0 241.19-98.95T820-480.47q0-25.53-4-50.53t-10-46q-20 5-43.26 7-23.26 2-48.74 2-97.11 0-183.56-40Q444-648 383-722q-34 81-97.5 141.5T140-487v7q0 142.37 98.81 241.19Q337.63-140 480-140Zm0 60q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg>
-        
-        <div>
-          <div class="text-2xl font-bold text-gray-900">Conducteur : </div>
-          <div class="flex items-center gap-2 mt-1">
-            <span class="font-medium text-black">Salem Rezgui</span>
-<div class="flex">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              <!-- Conducteur -->
+              <div class="flex items-center gap-5">
+
+                <svg xmlns="http://www.w3.org/2000/svg" height="60px" viewBox="0 -960 960 960" width="60px"
+                  fill="#233675">
+                  <path
+                    d="M353.77-383q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5Zm253 0q-22.77 0-38.27-15.73-15.5-15.72-15.5-38.5 0-22.77 15.73-38.27 15.72-15.5 38.5-15.5 22.77 0 38.27 15.73 15.5 15.72 15.5 38.5 0 22.77-15.73 38.27-15.72 15.5-38.5 15.5ZM480-140q142.38 0 241.19-98.95T820-480.47q0-25.53-4-50.53t-10-46q-20 5-43.26 7-23.26 2-48.74 2-97.11 0-183.56-40Q444-648 383-722q-34 81-97.5 141.5T140-487v7q0 142.37 98.81 241.19Q337.63-140 480-140Zm0 60q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" />
                 </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                  </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-              </div>            <span class="font-medium text-gray-700">4.8/5</span>
+
+                <div>
+                  <div class="text-2xl font-bold text-gray-900">Conducteur : </div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="font-medium text-black">Salem Rezgui</span>
+                    <div class="flex">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FACC15">
+                        <path
+                          d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                    </div> <span class="font-medium text-gray-700">4.8/5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="text-2xl font-bold text-gray-900">Raison de l’annulation :</span>
+                <span class="ml-3 text-gray-700">Panne de voiture</span>
+              </div>
+
+              <!-- Texte "Envoyé il y a..." en bas à droite -->
+              <div class="text-right text-m text-gray-300  pt-6 ">
+                Envoyé il y a 6 minutes
+              </div>
+
+            </div>
           </div>
         </div>
+
+        <!-- BOX INDÉPENDANTE "DÉTAILS IMPORTANTS" – COMME DANS LA CAPTURE -->
+        <div class="bg-white rounded-3xl shadow-xl p-10">
+          <h3 class="font-bold text-[#233675] text-2xl mb-8">
+            Détails importants
+          </h3>
+
+          <div class="space-y-5 text-gray-800 text-lg leading-relaxed">
+            <p class="">Votre remboursement :</p>
+
+            <p>
+              Votre paiement de <strong>5.50 TND</strong> pour ce trajet a été entièrement remboursé.<br>
+              Le montant sera visible sur votre compte sous 2-3 jours ouvrés.
+            </p>
+          </div>
+
+          <!-- Lien centré en bas -->
+          <div class="mt-10 text-center">
+            <a href="#" class="text-[#473F9F]  underline hover:text-[#2A7B6B] transition">
+              Comprendre la politique de remboursement
+            </a>
+          </div>
+        </div>
+
       </div>
-
-      <div>
-        <span class="text-2xl font-bold text-gray-900">Raison de l’annulation :</span>
-        <span class="ml-3 text-gray-700">Panne de voiture</span>
-      </div>
-
-      <!-- Texte "Envoyé il y a..." en bas à droite -->
-      <div class="text-right text-m text-gray-300  pt-6 ">
-        Envoyé il y a 6 minutes
-      </div>
-
-    </div>
-  </div>
-</div>
-
-  <!-- BOX INDÉPENDANTE "DÉTAILS IMPORTANTS" – COMME DANS LA CAPTURE -->
-  <div class="bg-white rounded-3xl shadow-xl p-10">
-  <h3 class="font-bold text-[#233675] text-2xl mb-8">
-    Détails importants
-  </h3>
-
-  <div class="space-y-5 text-gray-800 text-lg leading-relaxed">
-    <p class="">Votre remboursement :</p>
-    
-    <p>
-      Votre paiement de <strong>5.50 TND</strong> pour ce trajet a été entièrement remboursé.<br>
-      Le montant sera visible sur votre compte sous 2-3 jours ouvrés.
-    </p>
-  </div>
-
-  <!-- Lien centré en bas -->
-  <div class="mt-10 text-center">
-    <a href="#" class="text-[#473F9F]  underline hover:text-[#2A7B6B] transition">
-      Comprendre la politique de remboursement 
-    </a>
-  </div>
-</div>
-
-</div>
 
       <!-- BLOC IA + ALTERNATIVES – 100 % IDENTIQUE À TA CAPTURE -->
-<div class="bg-white rounded-2xl shadow-xl p-8">
+      <div class="bg-white rounded-2xl shadow-xl p-8">
 
-  <!-- SECTION IA – IDENTIQUE À TA CAPTURE 1 (logo à gauche du texte descriptif) -->
-<div class="text-center pb-10 border-b border-gray-200">
+        <!-- SECTION IA – IDENTIQUE À TA CAPTURE 1 (logo à gauche du texte descriptif) -->
+        <div class="text-center pb-10 border-b border-gray-200">
 
-  <!-- Titre seul, centré -->
-  <h3 class="text-[#2A7B6B] font-bold text-2xl mb-6">
-    Trouver trajet de remplacement avec l’IA
-  </h3>
+          <!-- Titre seul, centré -->
+          <h3 class="text-[#2A7B6B] font-bold text-2xl mb-6">
+            Trouver trajet de remplacement avec l’IA
+          </h3>
 
-  <!-- Ligne grise fine -->
-  <div class="w-full h-px bg-black mb-10"></div>
+          <!-- Ligne grise fine -->
+          <div class="w-full h-px bg-black mb-10"></div>
 
-  <!-- Logo + texte descriptif sur la même ligne, centré ensemble -->
-  <div class="flex items-start justify-center gap-6 max-w-lg mx-auto mb-10">
-    
-    <div class="flex-shrink-0">
-<svg xmlns="http://www.w3.org/2000/svg" height="90px" viewBox="0 -960 960 960" width="90px" fill="#2A7B6B"><path d="m98-537 168-168q14-14 33-20t39-2l77 14q-55 62-89 117.5T263-466L98-537Zm202 89q27-73 68-137.5T461-702q88-88 201-131.5T873-860q17 98-26 211T716-448q-52 52-117 93t-138 68L300-448Zm286-125q20 20 49.5 20t49.5-20q20-20 20-49.5T685-672q-20-20-49.5-20T586-672q-20 20-20 49.5t20 49.5ZM551-85l-72-165q74-29 129.5-63T726-402l14 77q4 20-2 39.5T718-252L551-85ZM162-318q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-26 26-81 43T87-74q15-109 32-163.5t43-80.5Z"/></svg>  </div>
+          <!-- Logo + texte descriptif sur la même ligne, centré ensemble -->
+          <div class="flex items-start justify-center gap-6 max-w-lg mx-auto mb-10">
 
-    <!-- Texte descriptif -->
-    <p class="text-black text-m leading-relaxed text-center">
-      Notre intelligence artificielle recherche
-      instantanément les meilleures alternatives pour toi
-    </p>
-  </div>
+            <div class="flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" height="90px" viewBox="0 -960 960 960" width="90px"
+                fill="#2A7B6B">
+                <path
+                  d="m98-537 168-168q14-14 33-20t39-2l77 14q-55 62-89 117.5T263-466L98-537Zm202 89q27-73 68-137.5T461-702q88-88 201-131.5T873-860q17 98-26 211T716-448q-52 52-117 93t-138 68L300-448Zm286-125q20 20 49.5 20t49.5-20q20-20 20-49.5T685-672q-20-20-49.5-20T586-672q-20 20-20 49.5t20 49.5ZM551-85l-72-165q74-29 129.5-63T726-402l14 77q4 20-2 39.5T718-252L551-85ZM162-318q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-26 26-81 43T87-74q15-109 32-163.5t43-80.5Z" />
+              </svg>
+            </div>
 
-  <!-- Bouton bleu parfait -->
-  <div class="flex justify-center">
-    <button class="bg-[#3289E8] from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-xl px-14 py-3 rounded-full shadow-2xl transition-all transform hover:scale-105 flex items-center gap-4">
-      
-<svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px" fill="#FFFFFF"><path d="m98-537 168-168q14-14 33-20t39-2l77 14q-55 62-89 117.5T263-466L98-537Zm202 89q27-73 68-137.5T461-702q88-88 201-131.5T873-860q17 98-26 211T716-448q-52 52-117 93t-138 68L300-448Zm286-125q20 20 49.5 20t49.5-20q20-20 20-49.5T685-672q-20-20-49.5-20T586-672q-20 20-20 49.5t20 49.5ZM551-85l-72-165q74-29 129.5-63T726-402l14 77q4 20-2 39.5T718-252L551-85ZM162-318q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-26 26-81 43T87-74q15-109 32-163.5t43-80.5Z"/></svg>
-      Lancer recherche IA
-    </button>
-  
-</div>
+            <!-- Texte descriptif -->
+            <p class="text-black text-m leading-relaxed text-center">
+              Notre intelligence artificielle recherche
+              instantanément les meilleures alternatives pour toi
+            </p>
+          </div>
 
-  <!-- SECTION ALTERNATIVES -->
-  <div class="pt-8">
-    <h3 class="font-bold text-black text-2xl mb-6">
-      Options de Transport alternatives
-    </h3>
+          <!-- Bouton bleu parfait -->
+          <div class="flex justify-center">
+            <button
+              class="bg-[#3289E8] from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-xl px-14 py-3 rounded-full shadow-2xl transition-all transform hover:scale-105 flex items-center gap-4">
 
-    <div class="space-y-5">
+              <svg xmlns="http://www.w3.org/2000/svg" height="48px" viewBox="0 -960 960 960" width="48px"
+                fill="#FFFFFF">
+                <path
+                  d="m98-537 168-168q14-14 33-20t39-2l77 14q-55 62-89 117.5T263-466L98-537Zm202 89q27-73 68-137.5T461-702q88-88 201-131.5T873-860q17 98-26 211T716-448q-52 52-117 93t-138 68L300-448Zm286-125q20 20 49.5 20t49.5-20q20-20 20-49.5T685-672q-20-20-49.5-20T586-672q-20 20-20 49.5t20 49.5ZM551-85l-72-165q74-29 129.5-63T726-402l14 77q4 20-2 39.5T718-252L551-85ZM162-318q35-35 85-35.5t85 34.5q35 35 35 85t-35 85q-26 26-81 43T87-74q15-109 32-163.5t43-80.5Z" />
+              </svg>
+              Lancer recherche IA
+            </button>
 
-      <!-- Alternative 1 -->
-      <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
-        <div class="flex items-center gap-4">
-          <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px" fill="#757575"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
-          <div>
-            <p class="font-semibold text-gray-900">Covoiturage : Ariana → Lac2</p>
-            <p class="text-sm text-black">Conducteur : Jawher (4/5)</p>
+          </div>
+
+          <!-- SECTION ALTERNATIVES -->
+          <div class="pt-8">
+            <h3 class="font-bold text-black text-2xl mb-6">
+              Options de Transport alternatives
+            </h3>
+
+            <div class="space-y-5">
+
+              <!-- Alternative 1 -->
+              <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
+                <div class="flex items-center gap-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px"
+                    fill="#757575">
+                    <path
+                      d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-gray-900">Covoiturage : Ariana → Lac2</p>
+                    <p class="text-sm text-black">Conducteur : Jawher (4/5)</p>
+                  </div>
+                </div>
+                <span class="text-sm font-medium text-black">Départ : 09:45</span>
+              </div>
+
+              <!-- Alternative 2 -->
+              <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
+                <div class="flex items-center gap-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px"
+                    fill="#757575">
+                    <path
+                      d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-gray-900">Covoiturage : Tunis → Manar</p>
+                    <p class="text-sm text-black">Conducteur : Ameni (4/5)</p>
+                  </div>
+                </div>
+                <span class="text-sm font-medium text-black">Départ : 10:46</span>
+              </div>
+
+              <!-- Alternative 3 -->
+              <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
+                <div class="flex items-center gap-4">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px"
+                    fill="#757575">
+                    <path
+                      d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z" />
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-gray-900">Covoiturage : Tunis → Esprit</p>
+                    <p class="text-sm text-black">Conducteur : Mehdi (4/5)</p>
+                  </div>
+                </div>
+                <span class="text-sm font-medium text-black">Départ : 08:15</span>
+              </div>
+
+            </div>
+
+            <!-- Lien manuel centré -->
+            <div class="text-center mt-10">
+              <a href="#" class="text-[#473F9F]  underline hover:text-[#2A7B6B] transition">
+                Rechercher manuellement un covoiturage
+              </a>
+            </div>
           </div>
         </div>
-        <span class="text-sm font-medium text-black">Départ : 09:45</span>
       </div>
-
-      <!-- Alternative 2 -->
-      <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
-        <div class="flex items-center gap-4">
-          <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px" fill="#757575"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
-          <div>
-            <p class="font-semibold text-gray-900">Covoiturage : Tunis → Manar</p>
-            <p class="text-sm text-black">Conducteur : Ameni (4/5)</p>
-          </div>
-        </div>
-        <span class="text-sm font-medium text-black">Départ : 10:46</span>
-      </div>
-
-      <!-- Alternative 3 -->
-      <div class="flex items-center justify-between p-5 bg-gray-50 rounded-2xl">
-        <div class="flex items-center gap-4">
-          <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px" fill="#757575"><path d="M200-204v54q0 12.75-8.62 21.37Q182.75-120 170-120h-20q-12.75 0-21.37-8.63Q120-137.25 120-150v-324l85-256q5-14 16.5-22t26.5-8h464q15 0 26.5 8t16.5 22l85 256v324q0 12.75-8.62 21.37Q822.75-120 810-120h-21q-12.75 0-21.37-8.63Q759-137.25 759-150v-54H200Zm3-330h554l-55-166H258l-55 166Zm82.76 220q23.24 0 38.74-15.75Q340-345.5 340-368q0-23.33-15.75-39.67Q308.5-424 286-424q-23.33 0-39.67 16.26Q230-391.47 230-368.24q0 23.24 16.26 38.74 16.27 15.5 39.5 15.5ZM675-314q23.33 0 39.67-15.75Q731-345.5 731-368q0-23.33-16.26-39.67Q698.47-424 675.24-424q-23.24 0-38.74 16.26-15.5 16.27-15.5 39.5 0 23.24 15.75 38.74Q652.5-314 675-314Z"/></svg>
-          <div>
-            <p class="font-semibold text-gray-900">Covoiturage : Tunis → Esprit</p>
-            <p class="text-sm text-black">Conducteur : Mehdi (4/5)</p>
-          </div>
-        </div>
-        <span class="text-sm font-medium text-black">Départ : 08:15</span>
-      </div>
-
-    </div>
-
-    <!-- Lien manuel centré -->
-    <div class="text-center mt-10">
-      <a href="#" class="text-[#473F9F]  underline hover:text-[#2A7B6B] transition">
-        Rechercher manuellement un covoiturage
-      </a>
-    </div>
-  </div>
-</div>
-    </div>
 
   </main>
 
-  <!-- FOOTER (exactement le même que dans tes autres pages) -->
-  <footer class="bg-[#233675] text-white py-16 mt-20">
+  <!-- FOOTER -->
+  <footer class="nav-custom text-white py-12 mt-20 bg-[#233776] ">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
+
         <div>
-          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">ESPRIT Covoiturage</h3>
-          <ul class="space-y-3 text-gray-300 text-sm">
-            <li><a href="#" class="hover:text-white">À propos</a></li>
-            <li><a href="#" class="hover:text-white">Comment ça marche</a></li>
-            <li><a href="#" class="hover:text-white">Charte de confiance</a></li>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            ESPRIT Covoiturage
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">À propos</a></li>
+            <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+            <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
           </ul>
         </div>
+
         <div>
-          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Support</h3>
-          <ul class="space-y-3 text-gray-300 text-sm">
-            <li><a href="#" class="hover:text-white">Aide & FAQ</a></li>
-            <li><a href="#" class="hover:text-white">Contactez-nous</a></li>
-            <li><a href="#" class="hover:text-white">Conditions Générales</a></li>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Support
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+            <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
           </ul>
         </div>
+
         <div>
-          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Communauté</h3>
-          <ul class="space-y-3 text-gray-300 text-sm">
-            <li><a href="#" class="hover:text-white">Actualités ESPRIT</a></li>
-            <li><a href="#" class="hover:text-white">Événements covoiturage</a></li>
-            <li><a href="#" class="hover:text-white">Devenir conducteur</a></li>
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+            Communauté
+          </h3>
+          <ul class="space-y-3 text-gray-200 text-sm">
+            <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+            <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+            <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
           </ul>
         </div>
-        <div>
-          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">Suivez-nous</h3>
-          <div class="space-y-3 text-gray-300 text-sm">
-            <a href="#" class="block hover:text-white">Facebook</a>
-            <a href="#" class="block hover:text-white">Instagram</a>
-            <a href="#" class="block hover:text-white">LinkedIn</a>
+
+        <div class="max-w-xs">
+          <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-6">
+            Suivez-nous
+          </h3>
+
+          <div class="space-y-4 text-gray-200 text-sm">
+            <!-- Facebook -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" height="30px" width="30px"
+                viewBox="-337 273 123.5 256">
+                <path
+                  d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="#" class="flex items-center gap-3 hover:text-white transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 -0.5 25 25" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z"
+                  stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="16" cy="9" r="1" fill="#ffffff" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="#" class="flex items-center gap-4 hover:text-white transition ml-1">
+              <svg width="25px" height="25px" viewBox="0 0 22 22" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.381c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.381h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 1.121-2.5 2.5v5.5h-3v-10h3v1.462c.414-.828 1.294-1.462 2.5-1.462 1.933 0 3.5 1.567 3.5 3.5v6.5z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
+
       </div>
 
       <hr class="border-gray-700 mb-6">
-      <p class="text-center text-gray-400 text-sm">
+
+      <div class="text-center text-gray-300 text-sm">
         © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
-      </p>
+      </div>
     </div>
   </footer>
 
+  <script>
+    document.getElementById("menuBtn").onclick = function () {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    };
+  </script>
+
 </body>
+
 </html>

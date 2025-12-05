@@ -1,213 +1,270 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <title>ESPRIT Covoiturage</title>
   <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lato:wght@300;400;700&display=swap"
+    rel="stylesheet">
 </head>
 <!-- HEADER -->
- <body class="min-h-screen bg-[#f4f4f4] font-sans">
-  <header class="bg-[#233675] text-white">
-    <div class="max-w-6xl mx-auto flex items-center justify-between h-16 px-8">
-      <a href="#" class="flex items-center h-full">
-        <img src="../images/logo.png" alt="Esprit Covoiturage" class="h-10 w-auto" />
-      </a>
+<nav class="bg-[#233675] text-white py-4 shadow-xl relative">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
-      <nav class="flex items-center gap-10 text-sm">
-        <a class="hover:text-yellow-400" href="#">Accueil</a>
-        <a class="hover:text-yellow-400" href="#">Covoiturages disponibles</a>
-        <a class="text-[#facc16]" href="formulaireRecherche.html">Recherche Covoiturages</a>
-        <a class="hover:text-yellow-400" href="#">Mes trajets</a>
-        <a class="hover:text-yellow-400" href="#">Profil</a>
-      </nav>
+    <!-- Logo -->
+    <a href="/src/index.html">
+      <img src="/src/images/logo.png" alt="ESPRIT Covoiturage" class="h-16">
+    </a>
+
+    <!-- Menu desktop -->
+    <div class="hidden lg:flex gap-10 text-lg font-medium">
+      <a href="/src/index.html" class="hover:text-yellow-400">Accueil</a>
+      <a href="/src/mehdi/trouverTrajet.html" class="hover:text-yellow-400">Covoiturages disponibles</a>
+      <a href="/src/Yassmine/chercherTrajet.html" class="text-yellow-400">Rechercher covoiturages</a>
+      <a href="/src/InterfaceAmeni/Mes_trajets.html" class="hover:text-yellow-400">Mes trajets</a>
+      <a href="/src/yassin/login.html" class="hover:text-yellow-400">Profil</a>
     </div>
-  </header>
-
-  <!-- CONTENU -->
-  <main class="max-w-5xl mx-auto py-8 px-4 space-y-6">
-
-    <!-- Retour + Titre -->
-    <button
-      onclick="window.location.href='chercherTrajet.html'"
-      class="text-3xl text-[#233675] mb-2"
-    >
-      ←
+    <!-- Bouton hamburger -->
+    <button id="menuBtn" class="lg:hidden">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
     </button>
+  </div>
+  <!-- Menu mobile -->
+  <div id="mobileMenu" class="hidden lg:hidden bg-[#233675] px-6 py-4 space-y-4 text-center">
+    <a href="/src/index.html" class="block hover:text-yellow-400">Accueil</a>
+    <a href="/src/mehdi/trouverTrajet.html" class="block hover:text-yellow-400">Covoiturages disponibles</a>
+    <a href="/src/Yassmine/chercherTrajet.html" class="block text-yellow-400">Rechercher covoiturages</a>
+    <a href="/src/InterfaceAmeni/Mes_trajets.html" class="block hover:text-yellow-400">Mes trajets</a>
+    <a href="/src/yassin/login.html" class="block hover:text-yellow-400">Profil</a>
+  </div>
+</nav>
 
-    <h1 class="text-3xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-4">
-      Détails du Paiement
-    </h1>
+<!-- CONTENU -->
+<main class="max-w-5xl mx-auto py-8 px-4 space-y-6">
 
-    <!-- Résumé du trajet -->
-     <h2 class="text-sm font-bold font-['Poppins'] text-[#233675] text-center">
-        Résumé du trajet
-      </h2>
-      
-      <section class="bg-white rounded-2xl border border-[#0A3D62] px-6 py-4 space-y-4">
-  <div class="space-y-3 text-sm">
-    <!-- Conducteur -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-full flex items-center justify-center">
-        <!-- Icône conducteur -->
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 -960 960 960"
-          class="w-8 h-8"
-          fill="#2A7B6B"
-        >
-          <path
-            d="M360-390q-21 0-35.5-14.5T310-440q0-21 14.5-35.5T360-490q21 0 35.5 14.5T410-440q0 21-14.5 35.5T360-390Zm240 0q-21 0-35.5-14.5T550-440q0-21 14.5-35.5T600-490q21 0 35.5 14.5T650-440q0 21-14.5 35.5T600-390ZM480-160q134 0 227-93t93-227q0-24-3-46.5T786-570q-21 5-42 7.5t-44 2.5q-91 0-172-39T390-708q-32 78-91.5 135.5T160-486v6q0 134 93 227t227 93Zm0 80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm-54-715q42 70 114 112.5T700-640q14 0 27-1.5t27-3.5q-42-70-114-112.5T480-800q-14 0-27 1.5t-27 3.5ZM177-581q51-29 89-75t57-103q-51 29-89 75t-57 103Z"
-          />
-        </svg>
+  <!-- Retour + Titre -->
+  <button onclick="window.location.href='chercherTrajet.html'" class="text-3xl text-[#233675] mb-2">
+    ←
+  </button>
+
+  <h1 class="text-3xl font-bold font-['Libre_Baskerville'] text-[#233675] mb-4">
+    Détails du Paiement
+  </h1>
+
+  <!-- Résumé du trajet -->
+  <h2 class="text-sm font-bold font-['Poppins'] text-[#233675] text-center">
+    Résumé du trajet
+  </h2>
+
+  <section class="bg-white rounded-2xl border border-[#0A3D62] px-6 py-4 space-y-4">
+    <div class="space-y-3 text-sm">
+      <!-- Conducteur -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center">
+          <!-- Icône conducteur -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" class="w-8 h-8" fill="#2A7B6B">
+            <path
+              d="M360-390q-21 0-35.5-14.5T310-440q0-21 14.5-35.5T360-490q21 0 35.5 14.5T410-440q0 21-14.5 35.5T360-390Zm240 0q-21 0-35.5-14.5T550-440q0-21 14.5-35.5T600-490q21 0 35.5 14.5T650-440q0 21-14.5 35.5T600-390ZM480-160q134 0 227-93t93-227q0-24-3-46.5T786-570q-21 5-42 7.5t-44 2.5q-91 0-172-39T390-708q-32 78-91.5 135.5T160-486v6q0 134 93 227t227 93Zm0 80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm-54-715q42 70 114 112.5T700-640q14 0 27-1.5t27-3.5q-42-70-114-112.5T480-800q-14 0-27 1.5t-27 3.5ZM177-581q51-29 89-75t57-103q-51 29-89 75t-57 103Z" />
+          </svg>
+        </div>
+
+        <p class="text-xs">
+          <span class="text-m font-bold font-['Poppins']">Conducteur :</span>
+          <span class="ml-1 font-['Poppins']">Yasmine Ben Belgacem</span>
+          <span class="ml-2 text-yellow-400 text-xs">★★★★★</span>
+        </p>
       </div>
 
-      <p class="text-xs">
-        <span class="text-m font-bold font-['Poppins']">Conducteur :</span>
-        <span class="ml-1 font-['Poppins']">Yasmine Ben Belgacem</span>
-        <span class="ml-2 text-yellow-400 text-xs">★★★★★</span>
-      </p>
+
+      <!-- Voiture -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" class="w-5 h-5" fill="#FFFFFF">
+            <path
+              d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z" />
+          </svg>
+        </div>
+        <p class="text-xs">
+          <span class="font-bold text-m font-['Poppins']">Voiture :</span>
+          <span class="ml-1 font-['Poppins']">Golf Bleue</span>
+        </p>
+      </div>
+
+      <!-- Prix -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" class="w-4 h-4" fill="#FFFFFF">
+            <path
+              d="M560-440q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM280-320q-33 0-56.5-23.5T200-400v-320q0-33 23.5-56.5T280-800h560q33 0 56.5 23.5T920-720v320q0 33-23.5 56.5T840-320H280Zm80-80h400q0-33 23.5-56.5T840-480v-160q-33 0-56.5-23.5T760-720H360q0 33-23.5 56.5T280-640v160q33 0 56.5 23.5T360-400Zm440 240H120q-33 0-56.5-23.5T40-240v-440h80v440h680v80Z" />
+          </svg>
+        </div>
+        <p class="text-xs">
+          <span class="font-bold text-m font-['Poppins']">Prix :</span>
+          <span class="ml-1">6 DT</span>
+        </p>
+      </div>
+
+      <hr class="border-black" />
+
+      <!-- Trajet -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" class="w-5 h-5" fill="#FFFFFF">
+            <path
+              d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Z" />
+          </svg>
+        </div>
+        <div class="text-xs">
+          <p class="font-bold font-['Poppins'] text-m">Tunis → Ariana soghra</p>
+          <p class="text-black font-['Poppins'] text-xs">Durée estimée 45min</p>
+        </div>
+      </div>
     </div>
+  </section>
 
+  <!-- Bande paiement confirmé -->
+  <div class="relative bg-white rounded-2xl border border-[#BBBBBB] px-6 pt-6 pb-4">
+    <!-- Bande Paiement confirmé POSITIONNÉE AU-DESSUS -->
+    <div class="absolute -top-3 left-4">
 
-        <!-- Voiture -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-         class="w-5 h-5" fill="#FFFFFF">
-      <path d="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z"/>
-    </svg>
-          </div>
-          <p class="text-xs">
-            <span class="font-bold text-m font-['Poppins']">Voiture :</span>
-            <span class="ml-1 font-['Poppins']">Golf Bleue</span>
-          </p>
-        </div>
-
-        <!-- Prix -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-         class="w-4 h-4" fill="#FFFFFF">
-      <path d="M560-440q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35ZM280-320q-33 0-56.5-23.5T200-400v-320q0-33 23.5-56.5T280-800h560q33 0 56.5 23.5T920-720v320q0 33-23.5 56.5T840-320H280Zm80-80h400q0-33 23.5-56.5T840-480v-160q-33 0-56.5-23.5T760-720H360q0 33-23.5 56.5T280-640v160q33 0 56.5 23.5T360-400Zm440 240H120q-33 0-56.5-23.5T40-240v-440h80v440h680v80Z"/>
-    </svg>
-          </div>
-          <p class="text-xs">
-            <span class="font-bold text-m font-['Poppins']">Prix :</span>
-            <span class="ml-1">6 DT</span>
-          </p>
-        </div>
-
-        <hr class="border-black" />
-
-        <!-- Trajet -->
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-[#2A7B6B] flex items-center justify-center text-white">
-             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-         class="w-5 h-5" fill="#FFFFFF">
-      <path d="M480-80q-106 0-173-33.5T240-200q0-24 14.5-44.5T295-280l63 59q-9 4-19.5 9T322-200q13 16 60 28t98 12q51 0 98.5-12t60.5-28q-7-8-18-13t-21-9l62-60q28 16 43 36.5t15 45.5q0 53-67 86.5T480-80Zm1-220q99-73 149-146.5T680-594q0-102-65-154t-135-52q-70 0-135 52t-65 154q0 67 49 139.5T481-300Zm-1 100Q339-304 269.5-402T200-594q0-71 25.5-124.5T291-808q40-36 90-54t99-18q49 0 99 18t90 54q40 36 65.5 89.5T760-594q0 94-69.5 192T480-200Zm0-320q33 0 56.5-23.5T560-600q0-33-23.5-56.5T480-680q-33 0-56.5 23.5T400-600q0 33 23.5 56.5T480-520Z"/>
-    </svg>
-          </div>
-          <div class="text-xs">
-            <p class="font-bold font-['Poppins'] text-m">Tunis → Ariana soghra</p>
-            <p class="text-black font-['Poppins'] text-xs">Durée estimée 45min</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bande paiement confirmé -->
-   <div class="relative bg-white rounded-2xl border border-[#BBBBBB] px-6 pt-6 pb-4">
-  <!-- Bande Paiement confirmé POSITIONNÉE AU-DESSUS -->
-  <div class="absolute -top-3 left-4">
-   
       <div class="bg-[#A3D56A] rounded-full h-6 px-6 flex items-center text-[11px] font-['Poppins'] text-black">
         Paiement confirmé
       </div>
-   
+
+    </div>
+
+    <!-- Contenu détails du paiement -->
+    <h2 class="text-sm font-bold font-['Poppins'] text-[#233675] text-center mb-4">
+      Détails du paiement
+    </h2>
+
+    <div class="grid grid-cols-4 text-center text-xs gap-y-2">
+      <div>
+        <p class="font-semibold text-black font-['Poppins']">Prix du trajet :</p>
+        <p class="font-['Poppins'] text-[11px]">6 DT</p>
+      </div>
+      <div>
+        <p class="font-semibold text-black font-['Poppins']">Méthode :</p>
+        <p class="font-['Poppins'] text-[11px]">carte bancaire</p>
+      </div>
+      <div>
+        <p class="font-semibold  text-black font-['Poppins']">Carte bancaire :</p>
+        <p class="font-['Poppins'] text-[11px]">TX-2023-95839</p>
+      </div>
+      <div>
+        <p class="font-semibold text-black font-['Poppins']">Date du paiement :</p>
+        <p class="font-['Poppins'] text-[11px]">27 Nov 2025</p>
+      </div>
+    </div>
+  </div>
   </div>
 
-  <!-- Contenu détails du paiement -->
-  <h2 class="text-sm font-bold font-['Poppins'] text-[#233675] text-center mb-4">
-    Détails du paiement
-  </h2>
+  <!-- Bouton Annuler -->
+  <div class="flex justify-center pt-2 pb-8">
+    <button class="px-10 py-2 rounded-full bg-[#D53E3B] text-white text-sm font-semibold shadow-sm">
+      Annuler
+    </button>
+  </div>
+</main>
+<!-- FOOTER -->
+<footer class="nav-custom text-white py-12 mt-20 bg-[#233776] ">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
 
-        <div class="grid grid-cols-4 text-center text-xs gap-y-2">
-          <div>
-            <p class="font-semibold text-black font-['Poppins']">Prix du trajet :</p>
-            <p class="font-['Poppins'] text-[11px]">6 DT</p>
-          </div>
-          <div>
-            <p class="font-semibold text-black font-['Poppins']">Méthode :</p>
-            <p class="font-['Poppins'] text-[11px]">carte bancaire</p>
-          </div>
-          <div>
-            <p class="font-semibold  text-black font-['Poppins']">Carte bancaire :</p>
-            <p class="font-['Poppins'] text-[11px]">TX-2023-95839</p>
-          </div>
-          <div>
-            <p class="font-semibold text-black font-['Poppins']">Date du paiement :</p>
-            <p class="font-['Poppins'] text-[11px]">27 Nov 2025</p>
-          </div>
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          ESPRIT Covoiturage
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">À propos</a></li>
+          <li><a href="#" class="hover:text-white transition">Comment ça marche</a></li>
+          <li><a href="#" class="hover:text-white transition">Charte de confiance</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          Support
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">Aide & FAQ</a></li>
+          <li><a href="#" class="hover:text-white transition">Contactez-nous</a></li>
+          <li><a href="#" class="hover:text-white transition">Conditions Générales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-5">
+          Communauté
+        </h3>
+        <ul class="space-y-3 text-gray-200 text-sm">
+          <li><a href="#" class="hover:text-white transition">Actualités ESPRIT</a></li>
+          <li><a href="#" class="hover:text-white transition">Événements covoiturage</a></li>
+          <li><a href="#" class="hover:text-white transition">Devenir conducteur</a></li>
+        </ul>
+      </div>
+
+      <div class="max-w-xs">
+        <h3 class="text-yellow-400 font-bold text-sm uppercase tracking-wider mb-6">
+          Suivez-nous
+        </h3>
+
+        <div class="space-y-4 text-gray-200 text-sm">
+          <!-- Facebook -->
+          <a href="#" class="flex items-center gap-3 hover:text-white transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="#ffffff" height="30px" width="30px"
+              viewBox="-337 273 123.5 256">
+              <path
+                d="M-260.9,327.8c0-10.3,9.2-14,19.5-14c10.3,0,21.3,3.2,21.3,3.2l6.6-39.2c0,0-14-4.8-47.4-4.8c-20.5,0-32.4,7.8-41.1,19.3 c-8.2,10.9-8.5,28.4-8.5,39.7v25.7H-337V396h26.5v133h49.6V396h39.3l2.9-38.3h-42.2V327.8z" />
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="#" class="flex items-center gap-3 hover:text-white transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="35px" height="35px" viewBox="0 -0.5 25 25" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M15.5 5H9.5C7.29086 5 5.5 6.79086 5.5 9V15C5.5 17.2091 7.29086 19 9.5 19H15.5C17.7091 19 19.5 17.2091 19.5 15V9C19.5 6.79086 17.7091 5 15.5 5Z"
+                stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12C15.5 12.7956 15.1839 13.5587 14.6213 14.1213C14.0587 14.6839 13.2956 15 12.5 15Z"
+                stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="16" cy="9" r="1" fill="#ffffff" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="#" class="flex items-center gap-4 hover:text-white transition ml-1">
+            <svg width="25px" height="25px" viewBox="0 0 22 22" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.381c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.381h-3v-5.5c0-1.379-1.121-2.5-2.5-2.5s-2.5 1.121-2.5 2.5v5.5h-3v-10h3v1.462c.414-.828 1.294-1.462 2.5-1.462 1.933 0 3.5 1.567 3.5 3.5v6.5z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
         </div>
       </div>
+
     </div>
 
-    <!-- Bouton Annuler -->
-    <div class="flex justify-center pt-2 pb-8">
-      <button
-        class="px-10 py-2 rounded-full bg-[#D53E3B] text-white text-sm font-semibold shadow-sm"
-      >
-        Annuler
-      </button>
-    </div>
-  </main>
-  <!-- FOOTER -->
-  <footer class="bg-[#233675] text-white text-xs py-8 mt-8">
-    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-4">
+    <hr class="border-gray-700 mb-6">
 
-      <div>
-        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">ESPRIT COVOITURAGE</h4>
-        <ul class="space-y-1">
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">À propos</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Comment ça marche</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Charte de confiance</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold mb-2 text-sm font-['Poppins'] text-[#FFD700]">SUPPORT</h4>
-        <ul class="space-y-1">
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Aide & FAQ</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Contactez-nous</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Conditions Générales</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold mb-2  font-['Poppins'] text-sm text-[#FFD700]">COMMUNAUTÉ</h4>
-        <ul class="space-y-1">
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Actualités ESPRIT</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Événements covoiturage</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Devenir conducteur</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold font-['Poppins'] mb-2 text-sm text-[#FFD700]">SUIVEZ-NOUS</h4>
-        <ul class="space-y-1">
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Facebook</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">Instagram</a></li>
-          <li><a href="#" class="hover:underline font-['Poppins'] text-[#CCCCCC] text-xs">LinkedIn</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <hr class="border-t border-white/20 my-4">
-
-    <p class="text-center text-[11px] mt-2 opacity-80">
+    <div class="text-center text-gray-300 text-sm">
       © 2025 ESPRIT Covoiturage | Développé pour la communauté ESPRIT.
-    </p>
-  </footer>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("menuBtn").onclick = function () {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
+  };
+</script>
+
 </body>
+
 </html>
